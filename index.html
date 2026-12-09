@@ -1,0 +1,3684 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ελληνικό Songbook V4 Stage — by Polis Kallis</title>
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-hover: #273549;
+    --border: #334155;
+    --accent: #38bdf8;
+    --accent-gold: #fbbf24;
+    --accent-dim: rgba(56, 189, 248, 0.14);
+    --chord-color: #38bdf8;
+    --chord-bg: rgba(56, 189, 248, 0.14);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-lyrics: #f8fafc;
+    --danger: #f87171;
+    --success: #34d399;
+    --lyrics-size: 23px;
+    --lyrics-lh: 1.55;
+  }
+
+  body.light-mode {
+    --bg-main: #f8fafc;
+    --bg-panel: #ffffff;
+    --bg-card: #f1f5f9;
+    --bg-hover: #e2e8f0;
+    --border: #cbd5e1;
+    --accent: #0284c7;
+    --accent-gold: #d97706;
+    --accent-dim: rgba(2, 132, 199, 0.12);
+    --chord-color: #0369a1;
+    --chord-bg: rgba(2, 132, 199, 0.12);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-lyrics: #0f172a;
+  }
+
+  body.stage-contrast {
+    --bg-main: #000000;
+    --bg-panel: #07090e;
+    --bg-card: #121620;
+    --bg-hover: #1d2433;
+    --border: #3b465e;
+    --accent: #fde047;
+    --accent-gold: #fbbf24;
+    --accent-dim: rgba(253, 224, 71, 0.18);
+    --chord-color: #fde047;
+    --chord-bg: rgba(253, 224, 71, 0.16);
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --text-lyrics: #ffffff;
+    --lyrics-lh: 1.65;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  header {
+    height: 48px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    gap: 8px;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #fff;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.4px;
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .brand-sub {
+    font-size: 10.5px;
+    color: var(--accent-gold);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .search-wrap {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .search-box {
+    position: relative;
+    flex: 1;
+  }
+  .search-box input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 5px 56px 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+  .clear-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    display: none;
+    padding: 1px 4px;
+  }
+  .search-mode {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 5px 7px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .stats-pill {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  .icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .icon-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--accent); }
+  .icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .icon-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+  .alpha-bar {
+    height: 28px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .alpha-bar::-webkit-scrollbar { display: none; }
+  .alpha-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .alpha-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+  .alpha-btn.active { background: var(--accent); color: #0b1120; }
+  .alpha-btn.paradosiaka-btn {
+    margin-left: 6px;
+    padding: 2px 9px;
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.10);
+  }
+  .alpha-btn.paradosiaka-btn:hover {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fde68a;
+  }
+  .alpha-btn.paradosiaka-btn.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #0b1120;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 225px 255px minmax(0, 1fr);
+    height: calc(100vh - 76px);
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--bg-panel);
+    min-width: 0;
+  }
+  .pane:last-child { border-right: none; background: var(--bg-main); }
+
+  .pane-header {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+    flex-shrink: 0;
+  }
+
+  .list-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .list-scroll::-webkit-scrollbar { width: 6px; }
+  .list-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .item-row {
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 1px;
+    transition: background 0.12s;
+  }
+  .item-row:hover { background: var(--bg-hover); }
+  .item-row.selected {
+    background: var(--accent-dim);
+    border-left: 2.5px solid var(--accent);
+  }
+  .item-row.medley-linked {
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.55);
+  }
+  .item-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  .item-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .badge-count {
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 1px 5px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .stage-toolbar {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .stage-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .transpose-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 4px;
+  }
+  .transpose-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    min-width: 28px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .transpose-badge.shifted {
+    color: var(--accent);
+  }
+
+  /* Ισορροπημένη ζώνη ανάγνωσης σκηνής: ούτε τέρμα αριστερά ούτε ξεχειλωμένη */
+  .safe-banner,
+  .next-song-bar,
+  .song-header-card,
+  .lyrics-body,
+  .stage-notes-box,
+  .song-edit-panel {
+    width: 100%;
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .safe-banner {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(248, 113, 113, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .safe-banner.active {
+    display: flex;
+  }
+
+  .next-song-bar {
+    margin-top: 22px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-gold);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .next-song-bar.visible {
+    display: flex;
+  }
+
+  /* Ζευγάρι: γραμμή συγχορδιών ακριβώς πάνω από τη γραμμή στίχων — χωρίς σπάσιμο */
+  .chord-lyric-pair {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0.48em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chord-lyric-pair::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chord-above-line {
+    display: block;
+    white-space: pre;
+    line-height: 1.25;
+    min-height: 1.25em;
+    font-size: 0.88em;
+    margin-bottom: 2px;
+  }
+
+  .lyric-below-line {
+    display: block;
+    white-space: pre;
+    line-height: 1.42;
+    font-size: 1em;
+  }
+
+  .chord-token {
+    display: inline;
+    color: var(--chord-color);
+    background: var(--chord-bg);
+    font-weight: 800;
+    padding: 0 3px;
+    border-radius: 4px;
+  }
+
+  .medley-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0b1120;
+    background: var(--accent-gold);
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-left: 5px;
+  }
+
+  /* Άνετο περιθώριο γύρω από τη ζώνη στίχων */
+  .lyrics-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 28px 85px 44px;
+    scroll-behavior: smooth;
+    touch-action: pan-y;
+  }
+  .lyrics-container::-webkit-scrollbar { width: 7px; }
+  .lyrics-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .song-header-card {
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  .song-title-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .song-main-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .song-artist-link {
+    display: inline-block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .song-artist-link:hover { text-decoration: underline; }
+  .song-credits {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .lyrics-body {
+    font-size: var(--lyrics-size);
+    line-height: var(--lyrics-lh);
+    color: var(--text-lyrics);
+    font-weight: 500;
+  }
+
+  .empty-state {
+    max-width: 480px;
+    margin: 48px auto;
+    text-align: center;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .empty-state h2 {
+    color: var(--text-main);
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .fav-star {
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 1px 3px;
+    flex-shrink: 0;
+  }
+  .fav-star.starred { color: var(--accent-gold); }
+
+  body.stage-fullscreen header,
+  body.stage-fullscreen .alpha-bar,
+  body.stage-fullscreen .pane-artists,
+  body.stage-fullscreen .pane-songs {
+    display: none !important;
+  }
+  body.stage-fullscreen .workspace {
+    grid-template-columns: 1fr;
+    height: 100vh;
+  }
+  body.stage-fullscreen .safe-banner,
+  body.stage-fullscreen .next-song-bar,
+  body.stage-fullscreen .song-header-card,
+  body.stage-fullscreen .lyrics-body,
+  body.stage-fullscreen .stage-notes-box,
+  body.stage-fullscreen .song-edit-panel {
+    max-width: 1120px;
+  }
+
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 185px 205px minmax(0, 1fr); }
+    .stats-pill, .brand-sub { display: none; }
+    .lyrics-container { padding: 14px 18px 70px 24px; }
+  }
+  @media (max-width: 720px) {
+    html, body { overflow: auto; }
+    header { height: auto; padding: 6px 8px; flex-wrap: wrap; }
+    .search-wrap { order: 3; width: 100%; max-width: none; flex-wrap: wrap; }
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+    .pane { max-height: 38vh; border-right: none; border-bottom: 1px solid var(--border); }
+    .pane:last-child { max-height: none; }
+    .lyrics-container { padding: 14px 14px 50px 18px; }
+  }
+
+  .voice-btn {
+    position: absolute;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 2px 4px;
+    border-radius: 5px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .voice-btn.listening {
+    color: #fff;
+    background: #da3633;
+  }
+  .voice-btn.unsupported { opacity: 0.35; }
+
+  .filter-pills {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+  .pill-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill-btn:hover { color: var(--text-main); background: var(--bg-hover); }
+  .pill-btn.active { background: var(--accent); color: #0b1120; }
+
+  .playlist-bar {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  body.light-mode .playlist-bar {
+    background: rgba(241, 245, 249, 0.8);
+  }
+  .playlist-select {
+    flex: 1;
+    min-width: 100px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    outline: none;
+  }
+  .mini-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 3px 6px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--accent); }
+  .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .mini-btn.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+
+  .playlist-nav-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 5px;
+  }
+  .playlist-pos {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    min-width: 36px;
+    text-align: center;
+  }
+
+  .gender-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .gender-tag.f { color: #f472b6; border-color: rgba(244, 114, 182, 0.35); }
+  .gender-tag.m { color: #60a5fa; border-color: rgba(96, 165, 250, 0.35); }
+
+  .row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .order-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .order-btn:hover { color: var(--text-main); border-color: var(--accent); }
+  .order-btn.active { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+  .sb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 12px;
+  }
+  .sb-modal-backdrop.open { display: flex; }
+  .sb-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .sb-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .sb-modal-title { font-size: 14.5px; font-weight: 700; color: var(--accent); }
+  .sb-section { margin-bottom: 12px; }
+  .sb-section h4 { font-size: 12px; color: var(--accent-gold); margin-bottom: 6px; }
+  .sb-row-flex { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .sb-input {
+    flex: 1;
+    min-width: 150px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+  }
+  .pedal-map-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .pedal-map-table th, .pedal-map-table td {
+    border-bottom: 1px solid var(--border);
+    padding: 6px 5px;
+    text-align: left;
+  }
+  .pedal-map-table th { color: var(--text-muted); font-size: 10px; text-transform: uppercase; }
+  .status-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-badge.ok { color: var(--success); border-color: rgba(52, 211, 153, 0.4); }
+  .learning-active { background: #da3633 !important; color: #fff !important; }
+
+  .toast-banner {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--accent);
+    color: var(--text-main);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 150;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .toast-banner.show { opacity: 1; transform: translateY(0); }
+
+  .stage-notes-box {
+    margin-bottom: 12px;
+    background: rgba(251, 191, 36, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 13px;
+    color: var(--text-main);
+    white-space: pre-wrap;
+    line-height: 1.4;
+  }
+  .stage-notes-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--accent-gold);
+    margin-bottom: 3px;
+  }
+  .edited-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .song-edit-panel {
+    margin-bottom: 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .song-edit-panel label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+  }
+  .stage-notes-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: inherit;
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .lyrics-editor-area {
+    width: 100%;
+    min-height: 240px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-lyrics);
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    white-space: pre;
+    overflow-x: auto;
+    resize: vertical;
+    outline: none;
+  }
+  .edit-toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .scroll-control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 3px;
+  }
+  .scroll-control-group .icon-btn {
+    border: none;
+    background: transparent;
+    padding: 3px 6px;
+  }
+  .scroll-control-group .icon-btn.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+  .scroll-delay-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    padding: 0 3px;
+    min-width: 26px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll-nudge-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .scroll-nudge-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+
+  .backup-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .backup-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .backup-stat-num {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .backup-stat-lbl {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .sb-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 10px 0;
+  }
+  .custom-song-chip {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">V4.2</span>
+    <div>
+      <div class="brand-title">Ελληνικό Songbook</div>
+      <div class="brand-sub">by Polis Kallis • Stage</div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Αναζήτηση καλλιτέχνη ή τραγουδιού..." autocomplete="off">
+      <button class="clear-btn" id="clearSearchBtn" title="Καθαρισμός">✕</button>
+    </div>
+    <select id="searchMode" class="search-mode" title="Πεδίο αναζήτησης">
+      <option value="all">Όλα</option>
+      <option value="artists">Καλλιτέχνες</option>
+      <option value="songs">Τίτλοι</option>
+      <option value="creators">Δημιουργοί</option>
+    </select>
+    <div class="filter-pills" id="genderFilterGroup" title="Φίλτρο φωνής">
+      <button type="button" class="pill-btn active" data-gender="all">Όλα</button>
+      <button type="button" class="pill-btn" data-gender="female">♀</button>
+      <button type="button" class="pill-btn" data-gender="male">♂</button>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <span class="stats-pill" id="statsPill">Φόρτωση...</span>
+    <button class="icon-btn" id="favFilterBtn" title="Setlist">★ (<span id="favCount">0</span>)</button>
+    <button class="icon-btn" id="pedalModalBtn" title="Πεταλιέρα">🎛 Pedal</button>
+    <button class="icon-btn" id="themeBtn" title="Dark / Stage Contrast / Light">☾ Dark</button>
+  </div>
+</header>
+
+<div class="alpha-bar" id="alphaBar"></div>
+
+<div class="workspace">
+  <section class="pane pane-artists">
+    <div class="pane-header">
+      <span id="artistsPaneTitle">Καλλιτέχνες</span>
+      <span id="artistsCountLabel">0</span>
+    </div>
+    <div class="list-scroll" id="artistsList"></div>
+  </section>
+
+  <section class="pane pane-songs">
+    <div class="pane-header">
+      <span id="songsPaneTitle">Τραγούδια</span>
+      <span id="songsCountLabel">0</span>
+    </div>
+    <div class="playlist-bar" id="playlistBar">
+      <select id="playlistSelect" class="playlist-select" title="Ενεργή Playlist"></select>
+      <button type="button" class="mini-btn" id="openPlaylistMgrBtn" title="Διαχείριση & JSON">📂 Λίστες</button>
+      <button type="button" class="mini-btn" id="viewActivePlaylistBtn" title="Προβολή playlist">▶ Λίστα</button>
+    </div>
+    <div class="list-scroll" id="songsList">
+      <div class="empty-state" style="margin:28px 10px;font-size:12px;">
+        Επίλεξε καλλιτέχνη αριστερά ή αναζήτησε τραγούδι.
+      </div>
+    </div>
+  </section>
+
+  <section class="pane pane-lyrics">
+    <div class="stage-toolbar">
+      <div class="stage-controls">
+        <button class="icon-btn" id="fontDecBtn" title="Μείωση στίχων">A−</button>
+        <button class="icon-btn" id="fontIncBtn" title="Αύξηση στίχων">A+</button>
+
+        <div class="transpose-group" title="Μεταφορά συγχορδιών σε ημιτόνια (-6 έως +6)">
+          <button type="button" class="scroll-nudge-btn" id="transposeDownBtn" title="1 ημιτόνιο κάτω (♭)">♭−1</button>
+          <span class="transpose-badge" id="transposeBadge" title="Τρέχουσα μεταφορά σε ημιτόνια">0</span>
+          <button type="button" class="scroll-nudge-btn" id="transposeUpBtn" title="1 ημιτόνιο πάνω (♯)">♯+1</button>
+          <button type="button" class="scroll-nudge-btn" id="transposeResetBtn" title="Επαναφορά σε 0">0</button>
+        </div>
+
+        <div class="scroll-control-group" title="Αυτόματη κύλιση">
+          <button type="button" class="icon-btn active" id="scrollAutoStartBtn" title="Auto-Start">⚡ Auto</button>
+          <button type="button" class="icon-btn" id="autoScrollBtn" title="Έναρξη / Παύση κύλισης">▶ Scroll</button>
+          <button type="button" class="scroll-nudge-btn" id="scrollTopBtn" title="Στην αρχή">↑ Top</button>
+          <button type="button" class="scroll-nudge-btn" id="scrollBackBtn" title="Πίσω">«</button>
+          <span class="scroll-delay-badge" id="scrollDelayLabel">12s</span>
+          <button type="button" class="scroll-nudge-btn" id="scrollFwdBtn" title="Εμπρός">»</button>
+          <select id="scrollSpeed" class="search-mode" title="Ταχύτητα κύλισης" style="padding:3px 5px;font-size:11px;border:none;background:transparent;">
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="playlist-nav-strip" id="playlistNavStrip" title="Πλοήγηση Playlist">
+        <button type="button" class="mini-btn" id="plPrevBtn" title="Προηγούμενο">⏮</button>
+        <span class="playlist-pos" id="plPosLabel">— / —</span>
+        <button type="button" class="mini-btn" id="plNextBtn" title="Επόμενο">⏭</button>
+      </div>
+
+      <div class="stage-controls">
+        <button class="icon-btn" id="addNewSongBtn" title="Νέο τραγούδι">+ Νέο</button>
+        <button class="icon-btn" id="editSongBtn" disabled title="Σημειώσεις & Στίχοι">✏️ Σημειώσεις</button>
+        <button class="icon-btn" id="undoSongBtn" disabled title="Undo">↩ Undo</button>
+        <button class="icon-btn" id="resetSongBtn" disabled title="Διαγραφή σημείωσης">🗑</button>
+        <button class="icon-btn" id="favCurrentBtn" disabled>☆ Λίστα</button>
+        <button class="icon-btn" id="copyLyricsBtn" disabled>📋</button>
+        <button class="icon-btn" id="stageModeBtn" title="Stage Fullscreen">⛶ Stage</button>
+      </div>
+    </div>
+
+    <div class="lyrics-container" id="lyricsContainer">
+      <div class="empty-state">
+        <h2>Ελληνικό Songbook V4.2 Stage</h2>
+        <p>Επίλεξε τραγούδι από τη λίστα για να δεις τους στίχους, τις συγχορδίες και τις σημειώσεις.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Playlist Manager Modal -->
+<div class="sb-modal-backdrop" id="playlistModal" aria-hidden="true">
+  <div class="sb-modal" style="max-width:650px;">
+    <div class="sb-modal-header">
+      <span class="sb-modal-title">📂 Λίστες (Playlists), Εισαγωγή Στίχων & Backup</span>
+      <button type="button" class="mini-btn" id="closePlaylistModalBtn">✕</button>
+    </div>
+
+    <div class="sb-section">
+      <h4>Νέα Playlist</h4>
+      <div class="sb-row-flex">
+        <input type="text" id="newPlaylistNameInput" class="sb-input" placeholder="π.χ. Λαϊκό 1ο Σετ, Έντεχνο...">
+        <button type="button" class="mini-btn" id="createPlaylistBtn">+ Δημιουργία</button>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <h4>Ενεργή Λίστα: <span id="mgrCurrentPlName" style="color:var(--accent)"></span></h4>
+      <div class="sb-row-flex">
+        <input type="text" id="renamePlaylistInput" class="sb-input" placeholder="Νέο όνομα...">
+        <button type="button" class="mini-btn" id="renamePlaylistBtn">✎ Μετονομασία</button>
+        <button type="button" class="mini-btn danger" id="deletePlaylistBtn">🗑 Διαγραφή</button>
+      </div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <div class="sb-section">
+      <h4>📥 Εισαγωγή Δικών σου Στίχων απευθείας στην Ενεργή Λίστα</h4>
+      <div class="item-sub" style="margin-bottom:6px;">Ανέβασε αρχεία <b>.txt / .lrc / .cho / .chordpro</b> (και πολλά μαζί) ή επικόλλησε κείμενο για άμεση προσθήκη στη λίστα <b>«<span id="importTargetPlLabel"></span>»</b>.</div>
+      <div class="sb-row-flex">
+        <label class="mini-btn" style="cursor:pointer;border-color:var(--accent);color:var(--accent);">
+          📄 Επιλογή Αρχείων (.txt / .cho / .lrc)
+          <input type="file" id="importLyricsTextFilesInput" accept=".txt,.lrc,.cho,.chordpro,.pro,text/plain" multiple style="display:none;">
+        </label>
+        <button type="button" class="mini-btn" id="toggleQuickPasteLyricsBtn">✍️ Επικόλληση Κειμένου</button>
+        <button type="button" class="mini-btn" id="manageAddedSongsToggleBtn">🎵 Δικά μου Τραγούδια (<span id="addedSongsCountBadge">0</span>)</button>
+      </div>
+
+      <div id="quickPasteLyricsBox" style="display:none;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;padding:8px;">
+        <div class="sb-row-flex">
+          <input type="text" id="quickImportTitleInput" class="sb-input" placeholder="Τίτλος τραγουδιού *">
+          <input type="text" id="quickImportArtistInput" class="sb-input" placeholder="Καλλιτέχνης (προαιρετικό)">
+        </div>
+        <div class="sb-row-flex">
+          <input type="text" id="quickImportNotesInput" class="sb-input" placeholder="Σημειώσεις σκηνής / Τόνος (π.χ. Dm, Intro 4 μέτρα)">
+        </div>
+        <textarea id="quickImportLyricsArea" class="lyrics-editor-area" style="min-height:110px;margin-bottom:6px;" placeholder="Επικόλλησε εδώ τους στίχους και τις συγχορδίες..."></textarea>
+        <div class="sb-row-flex" style="justify-content:flex-end;margin-bottom:0;">
+          <button type="button" class="mini-btn" id="saveQuickImportToPlBtn" style="border-color:var(--success);color:var(--success);">➕ Προσθήκη στην Ενεργή Λίστα</button>
+        </div>
+      </div>
+
+      <div id="addedSongsManagerBox" style="display:none;margin-top:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;padding:8px;max-height:180px;overflow-y:auto;"></div>
+    </div>
+
+    <hr class="sb-divider">
+
+    <div class="sb-section" style="margin-bottom:4px;">
+      <h4>🛡️ Πλήρες Backup & Συγχώνευση (Merge-Import χωρίς απώλειες)</h4>
+      <div class="backup-stats-grid" id="backupStatsGrid">
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statPlCount">0</div><div class="backup-stat-lbl">Playlists</div></div>
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statAddedCount">0</div><div class="backup-stat-lbl">Νέα Τραγούδια</div></div>
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statEditedCount">0</div><div class="backup-stat-lbl">Σημειώσεις / Edits</div></div>
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statPedalCount">0</div><div class="backup-stat-lbl">Pedal Mappings</div></div>
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statGenderCount">0</div><div class="backup-stat-lbl">Φωνές Overrides</div></div>
+        <div class="backup-stat-card"><div class="backup-stat-num" id="statSettingsInfo">OK</div><div class="backup-stat-lbl">Scroll & Theme</div></div>
+      </div>
+      <div class="sb-row-flex">
+        <button type="button" class="mini-btn" id="exportPlaylistsBtn" style="border-color:var(--success);color:var(--success);">⬇ Πλήρες Backup (.json)</button>
+        <button type="button" class="mini-btn" id="exportActivePlaylistBtn">⬇ Ενεργή Λίστα (.json)</button>
+        <label class="mini-btn" style="cursor:pointer;border-color:var(--accent-gold);color:var(--accent-gold);">
+          ⬆ Merge-Εισαγωγή (.json)
+          <input type="file" id="importPlaylistsFile" accept=".json,application/json" style="display:none;">
+        </label>
+      </div>
+      <div class="item-sub">Η εισαγωγή συγχωνεύει έξυπνα λίστες, δικά σου τραγούδια, σημειώσεις, ρυθμίσεις πεταλιέρας και προτιμήσεις χωρίς να διαγράφει την υπάρχουσα δουλειά σου.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pedal Modal -->
+<div class="sb-modal-backdrop" id="pedalModal" aria-hidden="true">
+  <div class="sb-modal">
+    <div class="sb-modal-header">
+      <span class="sb-modal-title">🎛 Πεταλιέρα Σκηνής (MIDI & Πλήκτρα)</span>
+      <button type="button" class="mini-btn" id="closePedalModalBtn">✕</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-row-flex" style="justify-content:space-between;">
+        <span class="status-badge" id="midiStatusBadge">MIDI: Αναζήτηση...</span>
+        <span class="status-badge ok" id="pedalLiveSignalBadge">Live Σήμα: Αναμονή</span>
+      </div>
+    </div>
+    <div class="sb-section">
+      <h4>Αντιστοίχιση Εντολών</h4>
+      <table class="pedal-map-table">
+        <thead>
+          <tr>
+            <th>Ενέργεια</th>
+            <th>Key</th>
+            <th>MIDI</th>
+            <th>Μάθηση</th>
+          </tr>
+        </thead>
+        <tbody id="pedalBindingsBody"></tbody>
+      </table>
+    </div>
+    <div class="sb-row-flex" style="justify-content:space-between;">
+      <span class="item-sub" id="pedalDetailSignalLog">Τελευταίο σήμα: —</span>
+      <button type="button" class="mini-btn danger" id="resetPedalDefaultsBtn">↺ Προεπιλογές</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Song Modal -->
+<div class="sb-modal-backdrop" id="addSongModal" aria-hidden="true">
+  <div class="sb-modal">
+    <div class="sb-modal-header">
+      <span class="sb-modal-title">➕ Προσθήκη Νέου Τραγουδιού</span>
+      <button type="button" class="mini-btn" id="closeAddSongModalBtn">✕</button>
+    </div>
+    <div class="sb-section">
+      <label class="item-sub" style="display:block;margin-bottom:4px;color:var(--accent-gold);font-weight:700;">Καλλιτέχνης *</label>
+      <input type="text" id="newSongArtistInput" class="sb-input" style="width:100%;" list="existingArtistsDatalist">
+      <datalist id="existingArtistsDatalist"></datalist>
+    </div>
+    <div class="sb-section">
+      <label class="item-sub" style="display:block;margin-bottom:4px;color:var(--accent-gold);font-weight:700;">Τίτλος Τραγουδιού *</label>
+      <input type="text" id="newSongTitleInput" class="sb-input" style="width:100%;">
+    </div>
+    <div class="sb-section">
+      <label class="item-sub" style="display:block;margin-bottom:4px;color:var(--accent-gold);font-weight:700;">Δημιουργοί</label>
+      <input type="text" id="newSongCreditsInput" class="sb-input" style="width:100%;">
+    </div>
+    <div class="sb-section">
+      <label class="item-sub" style="display:block;margin-bottom:4px;color:var(--accent-gold);font-weight:700;">Σημειώσεις Σκηνής / Τόνος</label>
+      <input type="text" id="newSongNotesInput" class="sb-input" style="width:100%;" placeholder="π.χ. Am, Intro 4 μέτρα">
+    </div>
+    <div class="sb-section">
+      <label class="item-sub" style="display:block;margin-bottom:4px;color:var(--accent-gold);font-weight:700;">Στίχοι / Συγχορδίες *</label>
+      <textarea id="newSongLyricsInput" class="lyrics-editor-area" style="min-height:170px;" placeholder="π.χ. [Am]Στη γειτονιά του ουρανού ή Am    G    C..."></textarea>
+    </div>
+    <div class="sb-row-flex" style="justify-content:space-between;">
+      <label class="item-sub" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-main);">
+        <input type="checkbox" id="newSongAddToActivePlChk" checked>
+        Προσθήκη & στην ενεργή λίστα (<span id="addSongTargetPlName"></span>)
+      </label>
+      <div class="row-actions" style="gap:6px;">
+        <button type="button" class="mini-btn" id="cancelAddSongBtn">Ακύρωση</button>
+        <button type="button" class="mini-btn" id="saveNewSongBtn" style="border-color:var(--success);color:var(--success);">💾 Αποθήκευση</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-banner" id="sbToast"></div>
+
+<script src="data/meta_index.js"></script>
+<script>
+(function() {
+  const META = window.__SB_META;
+  const ADDED_SONGS_KEY = 'sb_v4_added_songs';
+  const CUSTOM_ARTIST_ID = -1;
+  let addedSongs = [];
+  try { addedSongs = JSON.parse(localStorage.getItem(ADDED_SONGS_KEY) || '[]') || []; } catch (e) {}
+  if (!Array.isArray(addedSongs)) addedSongs = [];
+
+  function normalizeAddedSongsStorage() {
+    let migrated = false;
+    const usedIds = new Set();
+    addedSongs.forEach((item, idx) => {
+      if (!item || typeof item !== 'object') return;
+      let sid = Number(item.sidx);
+      if (!Number.isFinite(sid) || sid <= 0 || usedIds.has(sid)) {
+        sid = Date.now() + idx + Math.floor(Math.random() * 1000);
+        item.sidx = sid;
+        migrated = true;
+      }
+      usedIds.add(sid);
+      if (!item.uid) {
+        item.uid = `added_${sid}`;
+        migrated = true;
+      }
+      if (!item.artistName) {
+        item.artistName = 'Προσωπικό Ρεπερτόριο';
+        migrated = true;
+      }
+      if (!item.updatedAt) {
+        item.updatedAt = item.createdAt || new Date().toISOString();
+        migrated = true;
+      }
+    });
+    if (migrated) localStorage.setItem(ADDED_SONGS_KEY, JSON.stringify(addedSongs));
+  }
+  normalizeAddedSongsStorage();
+
+  const addedSongBySidx = new Map();
+  function rebuildAddedSongMap() {
+    addedSongBySidx.clear();
+    addedSongs.forEach(s => {
+      if (s && typeof s.sidx === 'number') addedSongBySidx.set(s.sidx, s);
+    });
+  }
+  rebuildAddedSongMap();
+
+  function saveAddedSongs() {
+    rebuildAddedSongMap();
+    localStorage.setItem(ADDED_SONGS_KEY, JSON.stringify(addedSongs));
+  }
+
+  if (!META) {
+    document.getElementById('statsPill').textContent = 'Χωρίς data/meta_index.js';
+    return;
+  }
+
+  const GREEK_MAP = {
+    'ά':'α','έ':'ε','ή':'η','ί':'ι','ό':'ο','ύ':'υ','ώ':'ω',
+    'ϊ':'ι','ϋ':'υ','ΐ':'ι','ΰ':'υ','ς':'σ',
+    'Ά':'α','Έ':'ε','Ή':'η','Ί':'ι','Ό':'ο','Ύ':'υ','Ώ':'ω','Ϊ':'ι','Ϋ':'υ'
+  };
+  function norm(str) {
+    if (!str) return '';
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i];
+      out += GREEK_MAP[c] || c.toLowerCase();
+    }
+    return out;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const artists = META.artists.map(a => ({
+    id: a[0], name: a[1], count: a[2], shard: a[3], bucket: a[4], normName: norm(a[1])
+  }));
+  const artistById = new Map();
+  artists.forEach(a => artistById.set(a.id, a));
+
+  const songsMeta = META.songs.map((s, idx) => ({
+    idx, artistId: s[0], songIdx: s[1], title: s[2], normTitle: norm(s[2]), credits: s[3] || '', normCredits: norm(s[3] || '')
+  }));
+  const songMetaMap = new Map();
+  songsMeta.forEach(sm => songMetaMap.set(`${sm.artistId}:${sm.songIdx}`, sm));
+
+  const shardCache = new Map();
+  const pendingShards = new Map();
+  let selectedLetter = 'ALL';
+  let selectedArtistId = null;
+  let currentSong = null;
+  let showOnlyFavs = false;
+  let favorites = new Set(JSON.parse(localStorage.getItem('sb_v3_favs') || '[]'));
+  let fontSize = parseInt(localStorage.getItem('sb_v4_fontsize') || '23', 10);
+
+  let scrollTimer = null;
+  let scrollDelayTimer = null;
+  let scrollRemainingSec = 0;
+  let defaultScrollDelaySec = parseInt(localStorage.getItem('sb_v4_scroll_delay') || '12', 10);
+  if (Number.isNaN(defaultScrollDelaySec) || defaultScrollDelaySec < 0) defaultScrollDelaySec = 12;
+  let scrollAutoStartEnabled = localStorage.getItem('sb_v4_scroll_autostart') !== '0';
+  let safeScrollPaused = false;
+
+  document.documentElement.style.setProperty('--lyrics-size', fontSize + 'px');
+  document.getElementById('statsPill').textContent =
+    `${META.totalArtists.toLocaleString('el-GR')} • ${META.totalSongs.toLocaleString('el-GR')}`;
+
+  window.__SB_SHARD_CB = function(shardId, data) {
+    shardCache.set(shardId, data);
+    const resolvers = pendingShards.get(shardId);
+    if (resolvers) {
+      resolvers.forEach(fn => fn(data));
+      pendingShards.delete(shardId);
+    }
+  };
+
+  function loadShard(shardId) {
+    if (shardCache.has(shardId)) return Promise.resolve(shardCache.get(shardId));
+    if (pendingShards.has(shardId)) {
+      return new Promise(res => pendingShards.get(shardId).push(res));
+    }
+    return new Promise((resolve, reject) => {
+      pendingShards.set(shardId, [resolve]);
+      const script = document.createElement('script');
+      script.src = `data/shard_${String(shardId).padStart(3, '0')}.js`;
+      script.onerror = () => {
+        pendingShards.delete(shardId);
+        reject(new Error('Shard error'));
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  const letters = ['ALL','Α','Β','Γ','Δ','Ε','Ζ','Η','Θ','Ι','Κ','Λ','Μ','Ν','Ξ','Ο','Π','Ρ','Σ','Τ','Υ','Φ','Χ','Ψ','Ω','A-Z','#','ΠΑΡΑΔΟΣΙΑΚΑ'];
+  const alphaBar = document.getElementById('alphaBar');
+  letters.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'alpha-btn' + (l === 'ALL' ? ' active' : '') + (l === 'ΠΑΡΑΔΟΣΙΑΚΑ' ? ' paradosiaka-btn' : '');
+    btn.textContent = l === 'ALL' ? 'ΟΛΑ' : l;
+    btn.dataset.letter = l;
+    btn.onclick = () => {
+      document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedLetter = l;
+      showOnlyFavs = false;
+      document.getElementById('favFilterBtn').classList.remove('active');
+      renderArtists();
+    };
+    alphaBar.appendChild(btn);
+  });
+
+  const artistsListEl = document.getElementById('artistsList');
+  let currentFilteredArtists = [];
+  let renderedArtistCount = 0;
+  const CHUNK_SIZE = 150;
+
+  function renderArtists() {
+    const q = norm(document.getElementById('searchInput').value.trim());
+    const mode = document.getElementById('searchMode').value;
+    currentFilteredArtists = artists.filter(a => {
+      if (selectedLetter !== 'ALL') {
+        if (selectedLetter === 'ΠΑΡΑΔΟΣΙΑΚΑ') {
+          if (a.id === 5214 || !(a.id >= 5196 || (a.shard >= 299 && a.shard <= 303))) return false;
+        } else if (selectedLetter === 'A-Z') {
+          if (!(a.bucket >= 'A' && a.bucket <= 'Z')) return false;
+        } else if (a.bucket !== selectedLetter) {
+          return false;
+        }
+      }
+      if (q && (mode === 'all' || mode === 'artists') && !a.normName.includes(q)) return false;
+      return true;
+    });
+    document.getElementById('artistsCountLabel').textContent = currentFilteredArtists.length.toLocaleString('el-GR');
+    artistsListEl.innerHTML = '';
+    artistsListEl.scrollTop = 0;
+    renderedArtistCount = 0;
+    appendMoreArtists();
+  }
+
+  function appendMoreArtists() {
+    const slice = currentFilteredArtists.slice(renderedArtistCount, renderedArtistCount + CHUNK_SIZE);
+    if (!slice.length) return;
+    const frag = document.createDocumentFragment();
+    slice.forEach(a => {
+      const row = document.createElement('div');
+      row.className = 'item-row' + (a.id === selectedArtistId ? ' selected' : '');
+      row.dataset.id = a.id;
+      row.innerHTML = `<div class="item-title">${escapeHtml(a.name)}</div><span class="badge-count">${a.count}</span>`;
+      row.onclick = () => selectArtist(a.id);
+      frag.appendChild(row);
+    });
+    artistsListEl.appendChild(frag);
+    renderedArtistCount += slice.length;
+  }
+
+  artistsListEl.addEventListener('scroll', () => {
+    if (artistsListEl.scrollTop + artistsListEl.clientHeight >= artistsListEl.scrollHeight - 200) {
+      appendMoreArtists();
+    }
+  });
+
+  const songsListEl = document.getElementById('songsList');
+  async function selectArtist(artistId, highlightSongIdx = null) {
+    selectedArtistId = artistId;
+    showOnlyFavs = false;
+    document.getElementById('favFilterBtn').classList.remove('active');
+    document.querySelectorAll('#artistsList .item-row').forEach(el => {
+      el.classList.toggle('selected', Number(el.dataset.id) === artistId);
+    });
+    const artist = artistById.get(artistId);
+    if (!artist) return;
+    document.getElementById('songsPaneTitle').textContent = artist.name;
+    document.getElementById('songsCountLabel').textContent = artist.count;
+    songsListEl.innerHTML = '<div class="empty-state" style="margin:28px 10px;font-size:12px;">Φόρτωση...</div>';
+    try {
+      const shardData = await loadShard(artist.shard);
+      const songList = shardData[String(artistId)] || [];
+      renderArtistSongs(artist, songList, highlightSongIdx);
+    } catch (err) {
+      songsListEl.innerHTML = `<div class="empty-state" style="color:var(--danger);">Σφάλμα φόρτωσης.</div>`;
+    }
+  }
+
+  function renderArtistSongs(artist, songList, highlightSongIdx = null) {
+    songsListEl.innerHTML = '';
+    songsListEl.scrollTop = 0;
+    const frag = document.createDocumentFragment();
+    songList.forEach((s, idx) => {
+      const favKey = `${artist.id}:${idx}`;
+      const isFav = typeof window.__SB_IS_IN_ACTIVE_PL === 'function' ? window.__SB_IS_IN_ACTIVE_PL(artist.id, idx) : favorites.has(favKey);
+      const isSelected = currentSong && currentSong.artistId === artist.id && currentSong.songIdx === idx;
+      const row = document.createElement('div');
+      row.className = 'item-row' + (isSelected ? ' selected' : '');
+      row.dataset.aid = artist.id;
+      row.dataset.sidx = idx;
+      row.innerHTML = `
+        <div style="flex:1;min-width:0;">
+          <div class="item-title">${escapeHtml(s[0])}</div>
+          ${s[1] ? `<div class="item-sub">${escapeHtml(s[1])}</div>` : ''}
+        </div>
+        <button type="button" class="fav-star ${isFav ? 'starred' : ''}" title="Playlist">${isFav ? '★' : '☆'}</button>
+      `;
+      row.onclick = () => {
+        document.querySelectorAll('#songsList .item-row').forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+        displaySong(artist, idx, s);
+      };
+      frag.appendChild(row);
+    });
+    songsListEl.appendChild(frag);
+    if (highlightSongIdx !== null && songList[highlightSongIdx]) {
+      displaySong(artist, highlightSongIdx, songList[highlightSongIdx]);
+    }
+  }
+
+  function renderGlobalSongSearch(rawQuery) {
+    const q = norm(rawQuery);
+    const mode = document.getElementById('searchMode').value;
+    document.getElementById('songsPaneTitle').textContent = 'Αποτελέσματα';
+    const matches = [];
+
+    addedSongs.forEach((asong) => {
+      const hit = norm(asong.title || '').includes(q) || norm(asong.artistName || '').includes(q) || norm(asong.credits || '').includes(q);
+      if (hit && matches.length < 250) {
+        matches.push({
+          isCustomAdded: true,
+          artistId: CUSTOM_ARTIST_ID,
+          artistName: asong.artistName || 'Προσωπικό Ρεπερτόριο',
+          songIdx: asong.sidx,
+          title: asong.title,
+          credits: asong.credits || '',
+          lyrics: asong.lyrics || ''
+        });
+      }
+    });
+
+    for (let i = 0; i < songsMeta.length; i++) {
+      const sm = songsMeta[i];
+      const art = artistById.get(sm.artistId);
+      let matched = false;
+      if (mode === 'songs') matched = sm.normTitle.includes(q);
+      else if (mode === 'creators') matched = sm.normCredits.includes(q);
+      else if (mode === 'artists') matched = art && art.normName.includes(q);
+      else matched = sm.normTitle.includes(q) || sm.normCredits.includes(q) || (art && art.normName.includes(q));
+      if (matched) {
+        matches.push(sm);
+        if (matches.length >= 250) break;
+      }
+    }
+
+    document.getElementById('songsCountLabel').textContent = matches.length === 250 ? '250+' : matches.length;
+    songsListEl.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    matches.forEach(m => {
+      if (m.isCustomAdded) {
+        const isFav = typeof window.__SB_IS_IN_ACTIVE_PL === 'function' ? window.__SB_IS_IN_ACTIVE_PL(CUSTOM_ARTIST_ID, m.songIdx) : false;
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.dataset.aid = String(CUSTOM_ARTIST_ID);
+        row.dataset.sidx = String(m.songIdx);
+        row.innerHTML = `
+          <div style="flex:1;min-width:0;">
+            <div class="item-title">${escapeHtml(m.title)} <span class="custom-song-chip">Δικό μου</span></div>
+            <div class="item-sub" style="color:var(--accent-gold);">${escapeHtml(m.artistName)}</div>
+          </div>
+          <button type="button" class="fav-star ${isFav ? 'starred' : ''}" title="Playlist">${isFav ? '★' : '☆'}</button>
+        `;
+        row.onclick = () => {
+          document.querySelectorAll('#songsList .item-row').forEach(r => r.classList.remove('selected'));
+          row.classList.add('selected');
+          displaySong({ id: CUSTOM_ARTIST_ID, name: m.artistName, isCustomAdded: true }, m.songIdx, [m.title, m.credits, '', m.lyrics]);
+        };
+        frag.appendChild(row);
+        return;
+      }
+      const artist = artistById.get(m.artistId);
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.dataset.aid = m.artistId;
+      row.dataset.sidx = m.songIdx;
+      row.innerHTML = `<div style="flex:1;min-width:0;"><div class="item-title">${escapeHtml(m.title)}</div><div class="item-sub" style="color:var(--accent-gold);">${escapeHtml(artist ? artist.name : '')}</div></div>`;
+      row.onclick = async () => {
+        if (!artist) return;
+        document.querySelectorAll('#songsList .item-row').forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+        const shardData = await loadShard(artist.shard);
+        const s = (shardData[String(artist.id)] || [])[m.songIdx];
+        if (s) displaySong(artist, m.songIdx, s);
+      };
+      frag.appendChild(row);
+    });
+    songsListEl.appendChild(frag);
+  }
+
+  function renderFallbackLyrics(songObj) {
+    const container = document.getElementById('lyricsContainer');
+    if (!container || !songObj) return;
+    const raw = String(songObj.lyrics || songObj.originalLyrics || '');
+    const blocks = raw.replace(/\r\n?/g, '\n').trim().split(/\n\s*\n+/).filter(Boolean);
+    const bodyHtml = blocks.length
+      ? blocks.map(b => `<div class="lyrics-stanza" style="margin-bottom:1.25em;">${b.split('\n').map(l => escapeHtml(l)).join('<br>')}</div>`).join('')
+      : '<div class="empty-state"><p>Δεν υπάρχουν στίχοι για αυτό το κομμάτι.</p></div>';
+
+    container.innerHTML = `
+      <div class="song-header-card">
+        <div class="song-title-line">
+          <div class="song-main-title">${escapeHtml(songObj.title)}</div>
+          <div class="song-artist-link">${escapeHtml(songObj.artistName)}</div>
+        </div>
+        ${songObj.credits ? `<div class="song-credits">${escapeHtml(songObj.credits)}</div>` : ''}
+      </div>
+      <div class="lyrics-body">${bodyHtml}</div>
+    `;
+  }
+
+  function displaySong(artist, songIdx, s) {
+    stopAutoScroll(false);
+    safeScrollPaused = false;
+    currentSong = {
+      artistId: artist.id,
+      artistName: artist.name,
+      songIdx,
+      title: s[0] || '',
+      credits: s[1] || '',
+      url: s[2] || '',
+      originalLyrics: s[3] || '',
+      lyrics: s[3] || ''
+    };
+    document.getElementById('copyLyricsBtn').disabled = false;
+    document.getElementById('lyricsContainer').scrollTop = 0;
+
+    if (typeof window.__SB_ON_DISPLAY_SONG === 'function') {
+      window.__SB_ON_DISPLAY_SONG(artist, songIdx, s);
+    } else {
+      renderFallbackLyrics(currentSong);
+    }
+
+    if (scrollAutoStartEnabled) {
+      startScrollWithDelay();
+    }
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  let searchDebounce = null;
+  function handleSearch() {
+    const val = searchInput.value.trim();
+    clearBtn.style.display = val ? 'block' : 'none';
+    const mode = document.getElementById('searchMode').value;
+    if (mode === 'all' || mode === 'artists') renderArtists();
+    if (norm(val).length >= 2) renderGlobalSongSearch(val);
+  }
+  searchInput.addEventListener('input', () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(handleSearch, 140);
+  });
+  document.getElementById('searchMode').addEventListener('change', handleSearch);
+  clearBtn.onclick = () => {
+    searchInput.value = '';
+    clearBtn.style.display = 'none';
+    renderArtists();
+  };
+
+  document.getElementById('copyLyricsBtn').onclick = () => {
+    if (!currentSong) return;
+    navigator.clipboard.writeText(`${currentSong.title} - ${currentSong.artistName}\n\n${currentSong.lyrics}`);
+  };
+
+  const THEME_KEY = 'sb_v4_theme_mode';
+  let themeMode = localStorage.getItem(THEME_KEY) || 'dark';
+  function applyThemeMode(mode) {
+    themeMode = mode;
+    document.body.classList.remove('light-mode', 'stage-contrast');
+    if (mode === 'light') document.body.classList.add('light-mode');
+    else if (mode === 'contrast') document.body.classList.add('stage-contrast');
+    localStorage.setItem(THEME_KEY, mode);
+    const btn = document.getElementById('themeBtn');
+    if (btn) {
+      btn.textContent = mode === 'dark' ? '☾ Dark' : (mode === 'contrast' ? '⚡ Contrast' : '☀ Light');
+    }
+  }
+  applyThemeMode(themeMode);
+  document.getElementById('themeBtn').onclick = () => {
+    const next = themeMode === 'dark' ? 'contrast' : (themeMode === 'contrast' ? 'light' : 'dark');
+    applyThemeMode(next);
+  };
+
+  document.getElementById('stageModeBtn').onclick = () => {
+    document.body.classList.toggle('stage-fullscreen');
+    document.getElementById('stageModeBtn').classList.toggle('active', document.body.classList.contains('stage-fullscreen'));
+    if (typeof window.__SB_FIT_LINES === 'function') {
+      requestAnimationFrame(window.__SB_FIT_LINES);
+    }
+  };
+
+  const autoScrollBtn = document.getElementById('autoScrollBtn');
+  const scrollDelayLabel = document.getElementById('scrollDelayLabel');
+  const scrollBackBtn = document.getElementById('scrollBackBtn');
+  const scrollFwdBtn = document.getElementById('scrollFwdBtn');
+
+  function updateScrollDelayUI() {
+    if (!scrollDelayLabel) return;
+    if (scrollDelayTimer) scrollDelayLabel.textContent = scrollRemainingSec + 's';
+    else if (scrollTimer) scrollDelayLabel.textContent = 'LIVE';
+    else if (safeScrollPaused) scrollDelayLabel.textContent = 'SAFE';
+    else scrollDelayLabel.textContent = defaultScrollDelaySec + 's';
+  }
+  updateScrollDelayUI();
+
+  function syncSafeBanner() {
+    const banner = document.getElementById('safeScrollBanner');
+    if (!banner) return;
+    banner.classList.toggle('active', safeScrollPaused);
+  }
+
+  function beginActiveScrolling() {
+    if (scrollDelayTimer) {
+      clearInterval(scrollDelayTimer);
+      scrollDelayTimer = null;
+    }
+    if (scrollTimer) return;
+    safeScrollPaused = false;
+    syncSafeBanner();
+    const container = document.getElementById('lyricsContainer');
+    autoScrollBtn.textContent = '⏸ Stop';
+    autoScrollBtn.classList.add('active');
+    updateScrollDelayUI();
+    scrollTimer = setInterval(() => {
+      container.scrollTop += Number(document.getElementById('scrollSpeed').value);
+      if (container.scrollTop + container.clientHeight >= container.scrollHeight - 2) stopAutoScroll(false);
+    }, 45);
+  }
+
+  function stopAutoScroll(markSafePause = false) {
+    const wasRunning = Boolean(scrollTimer || scrollDelayTimer);
+    if (scrollDelayTimer) {
+      clearInterval(scrollDelayTimer);
+      scrollDelayTimer = null;
+    }
+    if (scrollTimer) {
+      clearInterval(scrollTimer);
+      scrollTimer = null;
+    }
+    scrollRemainingSec = 0;
+    if (markSafePause && wasRunning) {
+      safeScrollPaused = true;
+    }
+    syncSafeBanner();
+    const container = document.getElementById('lyricsContainer');
+    if (container) {
+      container.style.scrollBehavior = 'auto';
+      const frozenTop = container.scrollTop;
+      container.scrollTop = frozenTop;
+      container.style.scrollBehavior = '';
+    }
+    autoScrollBtn.textContent = safeScrollPaused ? '🛡 Safe' : '▶ Scroll';
+    autoScrollBtn.classList.remove('active');
+    updateScrollDelayUI();
+  }
+
+  const lyricsScrollEl = document.getElementById('lyricsContainer');
+  function triggerSafeScrollPause() {
+    if (scrollTimer || scrollDelayTimer) {
+      stopAutoScroll(true);
+    }
+  }
+  lyricsScrollEl.addEventListener('wheel', triggerSafeScrollPause, { passive: true });
+  lyricsScrollEl.addEventListener('touchstart', triggerSafeScrollPause, { passive: true });
+  lyricsScrollEl.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') triggerSafeScrollPause();
+  }, { passive: true });
+
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  if (scrollTopBtn) {
+    scrollTopBtn.onclick = () => {
+      stopAutoScroll(false);
+      safeScrollPaused = false;
+      syncSafeBanner();
+      const container = document.getElementById('lyricsContainer');
+      if (container) {
+        container.style.scrollBehavior = 'auto';
+        container.scrollTop = 0;
+        container.style.scrollBehavior = '';
+      }
+    };
+  }
+
+  function shiftScrollPosition(direction) {
+    const container = document.getElementById('lyricsContainer');
+    if (scrollDelayTimer) {
+      if (direction > 0) {
+        scrollRemainingSec = Math.max(0, scrollRemainingSec - 3);
+        if (scrollRemainingSec === 0) { beginActiveScrolling(); return; }
+      } else {
+        scrollRemainingSec = Math.min(60, scrollRemainingSec + 3);
+      }
+      autoScrollBtn.textContent = `⏳ ${scrollRemainingSec}s`;
+      updateScrollDelayUI();
+      return;
+    }
+    if (scrollTimer) {
+      if (container) container.scrollBy({ top: direction * 130, behavior: 'smooth' });
+      return;
+    }
+    defaultScrollDelaySec = Math.max(0, Math.min(60, defaultScrollDelaySec + direction * 2));
+    localStorage.setItem('sb_v4_scroll_delay', String(defaultScrollDelaySec));
+    updateScrollDelayUI();
+  }
+
+  if (scrollBackBtn) scrollBackBtn.onclick = () => shiftScrollPosition(-1);
+  if (scrollFwdBtn) scrollFwdBtn.onclick = () => shiftScrollPosition(1);
+
+  const scrollAutoStartBtn = document.getElementById('scrollAutoStartBtn');
+  function syncAutoStartBtnUI() {
+    if (!scrollAutoStartBtn) return;
+    scrollAutoStartBtn.classList.toggle('active', scrollAutoStartEnabled);
+    scrollAutoStartBtn.textContent = scrollAutoStartEnabled ? '⚡ Auto' : 'Auto';
+  }
+  syncAutoStartBtnUI();
+  if (scrollAutoStartBtn) {
+    scrollAutoStartBtn.onclick = () => {
+      scrollAutoStartEnabled = !scrollAutoStartEnabled;
+      localStorage.setItem('sb_v4_scroll_autostart', scrollAutoStartEnabled ? '1' : '0');
+      syncAutoStartBtnUI();
+      if (!scrollAutoStartEnabled && scrollDelayTimer) stopAutoScroll(false);
+      else if (scrollAutoStartEnabled && currentSong && !scrollTimer && !scrollDelayTimer) startScrollWithDelay();
+    };
+  }
+
+  function startScrollWithDelay() {
+    stopAutoScroll(false);
+    safeScrollPaused = false;
+    syncSafeBanner();
+    if (defaultScrollDelaySec <= 0) { beginActiveScrolling(); return; }
+    scrollRemainingSec = defaultScrollDelaySec;
+    autoScrollBtn.textContent = `⏳ ${scrollRemainingSec}s`;
+    autoScrollBtn.classList.add('active');
+    updateScrollDelayUI();
+    scrollDelayTimer = setInterval(() => {
+      scrollRemainingSec -= 1;
+      if (scrollRemainingSec <= 0) beginActiveScrolling();
+      else {
+        autoScrollBtn.textContent = `⏳ ${scrollRemainingSec}s`;
+        updateScrollDelayUI();
+      }
+    }, 1000);
+  }
+
+  autoScrollBtn.onclick = () => {
+    if (scrollTimer || scrollDelayTimer) { stopAutoScroll(false); return; }
+    startScrollWithDelay();
+  };
+
+  window.__SB = {
+    get artists() { return artists; },
+    get artistById() { return artistById; },
+    get songsMeta() { return songsMeta; },
+    get songMetaMap() { return songMetaMap; },
+    get addedSongs() { return addedSongs; },
+    set addedSongs(v) { addedSongs = v; saveAddedSongs(); },
+    get addedSongBySidx() { return addedSongBySidx; },
+    CUSTOM_ARTIST_ID,
+    saveAddedSongs,
+    getSongMeta(artistId, songIdx) {
+      if (artistId === CUSTOM_ARTIST_ID || artistId < 0) {
+        const aSong = addedSongBySidx.get(songIdx);
+        return aSong ? { artistId: CUSTOM_ARTIST_ID, songIdx: aSong.sidx, title: aSong.title, credits: aSong.credits || '', artistName: aSong.artistName || 'Προσωπικό Ρεπερτόριο', isCustomAdded: true } : null;
+      }
+      return songMetaMap.get(`${artistId}:${songIdx}`) || null;
+    },
+    get currentFilteredArtists() { return currentFilteredArtists; },
+    set currentFilteredArtists(v) { currentFilteredArtists = v; },
+    get renderedArtistCount() { return renderedArtistCount; },
+    set renderedArtistCount(v) { renderedArtistCount = v; },
+    get selectedLetter() { return selectedLetter; },
+    get selectedArtistId() { return selectedArtistId; },
+    get currentSong() { return currentSong; },
+    get showOnlyFavs() { return showOnlyFavs; },
+    set showOnlyFavs(v) { showOnlyFavs = v; },
+    get safeScrollPaused() { return safeScrollPaused; },
+    set safeScrollPaused(v) { safeScrollPaused = Boolean(v); syncSafeBanner(); },
+    get scrollTimer() { return scrollTimer; },
+    get scrollDelayTimer() { return scrollDelayTimer; },
+    get fontSize() { return fontSize; },
+    set fontSize(v) {
+      fontSize = Math.max(15, Math.min(44, v));
+      document.documentElement.style.setProperty('--lyrics-size', fontSize + 'px');
+      localStorage.setItem('sb_v4_fontsize', String(fontSize));
+      if (typeof window.__SB_FIT_LINES === 'function') {
+        requestAnimationFrame(window.__SB_FIT_LINES);
+      }
+    },
+    CHUNK_SIZE, artistsListEl, songsListEl, norm, escapeHtml,
+    loadShard, selectArtist, displaySong, stopAutoScroll, beginActiveScrolling,
+    syncSafeBanner, shiftScrollPosition
+  };
+  renderArtists();
+})();
+
+  // Voice Search
+  (function setupVoiceSearch() {
+    const searchBox = document.querySelector('.search-box');
+    const inputEl = document.getElementById('searchInput');
+    if (!searchBox || !inputEl) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const voiceBtn = document.createElement('button');
+    voiceBtn.type = 'button';
+    voiceBtn.id = 'voiceSearchBtn';
+    voiceBtn.className = 'voice-btn';
+    voiceBtn.title = 'Φωνητική αναζήτηση';
+    voiceBtn.textContent = '🎤';
+    searchBox.appendChild(voiceBtn);
+    if (!SpeechRec) { voiceBtn.classList.add('unsupported'); return; }
+    const rec = new SpeechRec();
+    rec.lang = 'el-GR';
+    rec.interimResults = true;
+    let listening = false;
+    voiceBtn.addEventListener('click', () => { try { listening ? rec.stop() : rec.start(); } catch (e) {} });
+    rec.onstart = () => { listening = true; voiceBtn.classList.add('listening'); };
+    rec.onresult = (event) => {
+      let transcript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) transcript += event.results[i][0].transcript;
+      inputEl.value = transcript.replace(/[.。!?;]+$/g, '').trim();
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    rec.onerror = rec.onend = () => { listening = false; voiceBtn.classList.remove('listening'); };
+  })();
+
+  const SB = window.__SB;
+  function showToast(msg) {
+    const t = document.getElementById('sbToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  /* Ήπια προσαρμογή: σέβεται το A+/A- (δεν κατεβαίνει κάτω από το 88% του SB.fontSize) */
+  function fitSingleLinePairs() {
+    const container = document.getElementById('lyricsContainer');
+    if (!container) return;
+
+    const baseSize = SB ? SB.fontSize : 23;
+    const minAllowedPx = Math.max(15, Math.round(baseSize * 0.88 * 10) / 10);
+
+    const pairs = container.querySelectorAll('.chord-lyric-pair');
+    pairs.forEach(pair => {
+      const lyricEl = pair.querySelector('.lyric-below-line');
+      const chordEl = pair.querySelector('.chord-above-line');
+      if (!lyricEl) return;
+
+      lyricEl.style.fontSize = '';
+      if (chordEl) chordEl.style.fontSize = '';
+
+      const availableWidth = pair.clientWidth - 2;
+      if (availableWidth <= 0) return;
+
+      if (lyricEl.scrollWidth <= availableWidth) return;
+
+      let currentPx = baseSize;
+      while (lyricEl.scrollWidth > availableWidth && currentPx > minAllowedPx) {
+        currentPx -= 0.5;
+        lyricEl.style.fontSize = `${currentPx}px`;
+        if (chordEl) {
+          chordEl.style.fontSize = `${Math.max(13, currentPx * 0.88)}px`;
+        }
+      }
+    });
+  }
+  window.__SB_FIT_LINES = fitSingleLinePairs;
+
+  document.getElementById('fontIncBtn').onclick = () => {
+    SB.fontSize = SB.fontSize + 2;
+    showToast(`Μέγεθος: ${SB.fontSize}px`);
+  };
+  document.getElementById('fontDecBtn').onclick = () => {
+    SB.fontSize = SB.fontSize - 2;
+    showToast(`Μέγεθος: ${SB.fontSize}px`);
+  };
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(fitSingleLinePairs);
+  });
+
+  // CHORD PARSER, SPLITTER & TRANSPOSITION (-6..+6) — LATIN & GREEK SOLFEGE
+  const SHARP_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const FLAT_NOTES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const GREEK_SHARP_NOTES = ['Ντο', 'Ντο#', 'Ρε', 'Ρε#', 'Μι', 'Φα', 'Φα#', 'Σολ', 'Σολ#', 'Λα', 'Λα#', 'Σι'];
+  const GREEK_FLAT_NOTES  = ['Ντο', 'Ρεb', 'Ρε', 'Μιb', 'Μι', 'Φα', 'Σολb', 'Σολ', 'Λαb', 'Λα', 'Σιb', 'Σι'];
+
+  const NOTE_TO_SEMITONE = {
+    'C': 0, 'B#': 0,
+    'C#': 1, 'DB': 1,
+    'D': 2,
+    'D#': 3, 'EB': 3,
+    'E': 4, 'FB': 4,
+    'F': 5, 'E#': 5,
+    'F#': 6, 'GB': 6,
+    'G': 7,
+    'G#': 8, 'AB': 8,
+    'A': 9,
+    'A#': 10, 'BB': 10,
+    'B': 11, 'CB': 11,
+    'ΝΤΟ': 0, 'ΝΤΌ': 0, 'ΣΙ#': 0, 'ΣΊ#': 0,
+    'ΝΤΟ#': 1, 'ΝΤΌ#': 1, 'ΡΕB': 1, 'ΡΈB': 1,
+    'ΡΕ': 2, 'ΡΈ': 2,
+    'ΡΕ#': 3, 'ΡΈ#': 3, 'ΜΙB': 3, 'ΜΊB': 3,
+    'ΜΙ': 4, 'ΜΊ': 4, 'ΦΑB': 4, 'ΦΆB': 4,
+    'ΦΑ': 5, 'ΦΆ': 5, 'ΜΙ#': 5, 'ΜΊ#': 5,
+    'ΦΑ#': 6, 'ΦΆ#': 6, 'ΣΟΛB': 6, 'ΣΌΛB': 6,
+    'ΣΟΛ': 7, 'ΣΌΛ': 7,
+    'ΣΟΛ#': 8, 'ΣΌΛ#': 8, 'ΛΑB': 8, 'ΛΆB': 8,
+    'ΛΑ': 9, 'ΛΆ': 9,
+    'ΛΑ#': 10, 'ΛΆ#': 10, 'ΣΙB': 10, 'ΣΊB': 10,
+    'ΣΙ': 11, 'ΣΊ': 11, 'ΝΤΟB': 11, 'ΝΤΌB': 11
+  };
+  let transposeSemitones = 0;
+
+  const GREEK_ROOT_SRC = '(?:Ντο|ντο|Ντό|ντό|ΝΤΟ|ΝΤΌ|Ρε|ρε|Ρέ|ρέ|ΡΕ|ΡΈ|Μι|μι|Μί|μί|ΜΙ|ΜΊ|Φα|φα|Φά|φά|ΦΑ|ΦΆ|Σολ|σολ|Σόλ|σόλ|ΣΟΛ|ΣΌΛ|Λα|λα|Λά|λά|ΛΑ|ΛΆ|Σι|σι|Σί|σί|ΣΙ|ΣΊ)';
+  const LATIN_ROOT_SRC = '[A-G]';
+  const ANY_ROOT_SRC = `(?:${GREEK_ROOT_SRC}|${LATIN_ROOT_SRC})(?:#|b|♯|♭)?`;
+  const CHORD_SUFFIX_SRC = '(?:maj|min|dim|aug|sus\\d*|add\\d+|μινόρε|ματζόρε|μιν|ματζ|m|\\+|-|\\d+)*';
+  const SINGLE_CHORD_SRC = `${ANY_ROOT_SRC}${CHORD_SUFFIX_SRC}(?:\/${ANY_ROOT_SRC})?`;
+
+  const CONCAT_CHORDS_EXACT_RE = new RegExp(`^(?:${SINGLE_CHORD_SRC})+$`);
+  const SINGLE_CHORD_GLOBAL_RE = new RegExp(SINGLE_CHORD_SRC, 'g');
+  const GREEK_ROOT_TEST_RE = new RegExp(`^${GREEK_ROOT_SRC}`);
+
+  function shiftNoteRoot(rootStr, semitones, preferFlats) {
+    const normalizedKey = rootStr.replace(/♯/g, '#').replace(/♭/g, 'b').toUpperCase();
+    const baseSemi = NOTE_TO_SEMITONE[normalizedKey];
+    if (baseSemi === undefined) return rootStr;
+    const shifted = (((baseSemi + semitones) % 12) + 12) % 12;
+    const isGreek = GREEK_ROOT_TEST_RE.test(rootStr);
+    if (isGreek) {
+      return (preferFlats ? GREEK_FLAT_NOTES : GREEK_SHARP_NOTES)[shifted];
+    }
+    return (preferFlats ? FLAT_NOTES : SHARP_NOTES)[shifted];
+  }
+
+  function splitConcatenatedChordToken(token) {
+    if (!token) return [];
+    if (!CONCAT_CHORDS_EXACT_RE.test(token)) return [token];
+    const parts = token.match(SINGLE_CHORD_GLOBAL_RE);
+    return (parts && parts.length > 0) ? parts : [token];
+  }
+
+  function transposeSingleChord(token, semitones) {
+    if (!semitones) return token;
+    const preferFlats = semitones < 0 || /[b♭]/.test(token);
+    const match = token.match(new RegExp(`^(${ANY_ROOT_SRC})(.*?)(?:\/(${ANY_ROOT_SRC}))?$`));
+    if (!match) return token;
+    const [, root, suffix, bass] = match;
+    return `${shiftNoteRoot(root, semitones, preferFlats)}${suffix || ''}${bass ? '/' + shiftNoteRoot(bass, semitones, preferFlats) : ''}`;
+  }
+
+  function normalizeAndTransposeChordLine(line, semitones) {
+    if (!line) return '';
+    let updated = line.replace(/([\[\(])([^\[\]\(\)]+?)([\]\)])/g, (m, o, inner, cl) => {
+      const trimmed = inner.trim();
+      if (!trimmed) return m;
+      const rawTokens = trimmed.split(/\s+/);
+      let changed = false;
+      const processed = rawTokens.map(tok => {
+        if (CONCAT_CHORDS_EXACT_RE.test(tok)) {
+          changed = true;
+          const parts = splitConcatenatedChordToken(tok)
+            .map(c => semitones ? transposeSingleChord(c, semitones) : c);
+          return parts.join(' ');
+        }
+        return tok;
+      });
+      return changed ? `${o}${processed.join(' ')}${cl}` : m;
+    });
+
+    const tokens = updated.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length > 0) {
+      const chordCount = tokens.filter(t => {
+        const core = t.replace(/^[|\/,.:;!?-]+|[|\/,.:;!?-]+$/g, '');
+        return core.length > 0 && CONCAT_CHORDS_EXACT_RE.test(core);
+      }).length;
+
+      if (chordCount / tokens.length >= 0.60) {
+        updated = updated.replace(/\S+/g, chunk => {
+          const m = chunk.match(/^([|\/,.:;!?]*)(.*?)([|\/,.:;!?]*)$/);
+          if (!m) return chunk;
+          let [, lead, core, trail] = m;
+          while (trail && (trail[0] === '+' || trail[0] === '-') && CONCAT_CHORDS_EXACT_RE.test(core + trail[0])) {
+            core += trail[0];
+            trail = trail.slice(1);
+          }
+          if (core && CONCAT_CHORDS_EXACT_RE.test(core)) {
+            const splitChords = splitConcatenatedChordToken(core)
+              .map(c => semitones ? transposeSingleChord(c, semitones) : c);
+            return `${lead}${splitChords.join(' ')}${trail}`;
+          }
+          return chunk;
+        });
+      }
+    }
+    return updated;
+  }
+
+  function transposeTextWithChords(rawText, semitones) {
+    if (!rawText) return '';
+    return String(rawText).split('\n').map(line => normalizeAndTransposeChordLine(line, semitones)).join('\n');
+  }
+
+  function updateTransposeBadgeUI() {
+    const badge = document.getElementById('transposeBadge');
+    if (!badge) return;
+    if (transposeSemitones === 0) {
+      badge.textContent = '0';
+      badge.classList.remove('shifted');
+    } else {
+      badge.textContent = transposeSemitones > 0 ? `+${transposeSemitones}` : String(transposeSemitones);
+      badge.classList.add('shifted');
+    }
+  }
+
+  function setTranspose(nextSemitones) {
+    transposeSemitones = Math.max(-6, Math.min(6, nextSemitones));
+    updateTransposeBadgeUI();
+    renderCurrentSongStage();
+    showToast(`Τόνος: ${transposeSemitones > 0 ? '+' + transposeSemitones : transposeSemitones}`);
+  }
+
+  document.getElementById('transposeDownBtn').onclick = () => setTranspose(transposeSemitones - 1);
+  document.getElementById('transposeUpBtn').onclick = () => setTranspose(transposeSemitones + 1);
+  document.getElementById('transposeResetBtn').onclick = () => setTranspose(0);
+
+  // GENDER FILTER
+  const FEMALE_NAMES = new Set([
+    'βισση','αλεξιου','γαρμπη','μαρινελλα','παπαδοπουλου','βανδη','κοκκοτα','καλλη','φωτεινη',
+    'ελενη','μαρια','κατερινα','χριστινα','γιωτα','νεγκα','μποφιου','παπακωνσταντινου',
+    'βουγιουκλακη','μερκουρη','μπελλου','μοσχολιου','νινου','καλατζη','ζουγανελη','φαραντουρη',
+    'λενα','γιουλη','πιτσα','ελενα','παπαριζου','θεοδωριδου','γλυκερια','χαρις'
+  ]);
+  const MALE_NAMES = new Set([
+    'νικοσ','γιωργοσ','κωστασ','δημητρησ','γιαννησ','χρηστοσ','παναγιωτησ','σταυροσ','μιχαλησ',
+    'ανδρεασ','θεοδωροσ','σπυροσ','βασιλησ','πετροσ','αλεξανδροσ','τολησ','βοσκοπουλοσ','τερζησ',
+    'μητροπανοσ','παριοσ','ρεμοσ','οικονομοπουλοσ','αργυροσ','καζαντζιδησ','μπιθικωτσησ','ξυλουρησ',
+    'λοιζοσ','πλεσσασ','τοκασ','σαββοπουλοσ','χατζησ','μαλαμασ','ροκκοσ','σακησ'
+  ]);
+  let genderFilter = 'all';
+  let genderOverrides = JSON.parse(localStorage.getItem('sb_v4_gender_overrides') || '{}');
+
+  function detectArtistGender(artist) {
+    const ov = genderOverrides[String(artist.id)];
+    if (ov === 'female' || ov === 'male') return ov;
+    const tokens = artist.normName.replace(/[^α-ωa-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    for (const tok of tokens) {
+      if (FEMALE_NAMES.has(tok)) return 'female';
+      if (MALE_NAMES.has(tok)) return 'male';
+    }
+    return 'unknown';
+  }
+
+  function cycleArtistGenderOverride(artistId, e) {
+    if (e) e.stopPropagation();
+    const key = String(artistId);
+    const cur = genderOverrides[key] || 'auto';
+    const next = cur === 'auto' ? 'female' : (cur === 'female' ? 'male' : 'auto');
+    if (next === 'auto') delete genderOverrides[key];
+    else genderOverrides[key] = next;
+    localStorage.setItem('sb_v4_gender_overrides', JSON.stringify(genderOverrides));
+    renderStageArtists();
+  }
+
+  function renderStageArtists() {
+    if (!SB) return;
+    const q = SB.norm(document.getElementById('searchInput').value.trim());
+    const mode = document.getElementById('searchMode').value;
+    const selLetter = SB.selectedLetter;
+    const selArtistId = SB.selectedArtistId;
+
+    const filtered = SB.artists.filter(a => {
+      if (selLetter !== 'ALL') {
+        if (selLetter === 'ΠΑΡΑΔΟΣΙΑΚΑ') {
+          if (a.id === 5214 || !(a.id >= 5196 || (a.shard >= 299 && a.shard <= 303))) return false;
+        } else if (selLetter === 'A-Z') {
+          if (!(a.bucket >= 'A' && a.bucket <= 'Z')) return false;
+        } else if (a.bucket !== selLetter) {
+          return false;
+        }
+      }
+      if (genderFilter !== 'all' && detectArtistGender(a) !== genderFilter) return false;
+      if (q && (mode === 'all' || mode === 'artists') && !a.normName.includes(q)) return false;
+      return true;
+    });
+
+    SB.currentFilteredArtists = filtered;
+    document.getElementById('artistsCountLabel').textContent = filtered.length.toLocaleString('el-GR');
+    SB.artistsListEl.innerHTML = '';
+    SB.artistsListEl.scrollTop = 0;
+    SB.renderedArtistCount = 0;
+
+    const slice = filtered.slice(0, SB.CHUNK_SIZE);
+    const frag = document.createDocumentFragment();
+    slice.forEach(a => {
+      const g = detectArtistGender(a);
+      const row = document.createElement('div');
+      row.className = 'item-row' + (a.id === selArtistId ? ' selected' : '');
+      row.dataset.id = a.id;
+      row.innerHTML = `
+        <div class="item-title">${SB.escapeHtml(a.name)}</div>
+        <div class="row-actions">
+          <button type="button" class="gender-tag ${g === 'female' ? 'f' : (g === 'male' ? 'm' : '')}">${g === 'female' ? '♀' : (g === 'male' ? '♂' : '•')}</button>
+          <span class="badge-count">${a.count}</span>
+        </div>
+      `;
+      row.querySelector('.gender-tag').onclick = (ev) => cycleArtistGenderOverride(a.id, ev);
+      row.onclick = () => SB.selectArtist(a.id);
+      frag.appendChild(row);
+    });
+    SB.artistsListEl.appendChild(frag);
+    SB.renderedArtistCount = slice.length;
+  }
+
+  document.querySelectorAll('#genderFilterGroup .pill-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#genderFilterGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      genderFilter = btn.dataset.gender || 'all';
+      renderStageArtists();
+    };
+  });
+
+  // PLAYLISTS, MEDLEY, ADDED SONGS RESOLVER & NEXT SONG PREVIEW
+  const PLAYLIST_STORAGE_KEY = 'sb_v4_playlists';
+  const ACTIVE_PL_STORAGE_KEY = 'sb_v4_active_playlist';
+
+  function resolveSongEntry(aid, sidx) {
+    if (aid === SB.CUSTOM_ARTIST_ID || aid < 0) {
+      const aSong = SB.addedSongBySidx.get(sidx);
+      if (!aSong) return null;
+      return {
+        isCustomAdded: true,
+        artistId: SB.CUSTOM_ARTIST_ID,
+        songIdx: aSong.sidx,
+        title: aSong.title || 'Χωρίς τίτλο',
+        artistName: aSong.artistName || 'Προσωπικό Ρεπερτόριο',
+        credits: aSong.credits || '',
+        lyrics: aSong.lyrics || '',
+        notes: aSong.notes || '',
+        addedObj: aSong
+      };
+    }
+    const artist = SB.artistById.get(aid);
+    const metaSong = SB.getSongMeta(aid, sidx);
+    if (!artist && !metaSong) return null;
+    return {
+      isCustomAdded: false,
+      artistId: aid,
+      songIdx: sidx,
+      title: metaSong ? metaSong.title : 'Τραγούδι',
+      artistName: artist ? artist.name : '',
+      credits: metaSong ? metaSong.credits : '',
+      artistObj: artist || null
+    };
+  }
+
+  async function openResolvedSong(aid, sidx) {
+    const resolved = resolveSongEntry(aid, sidx);
+    if (!resolved) {
+      showToast('Το τραγούδι δεν βρέθηκε');
+      return false;
+    }
+    if (resolved.isCustomAdded) {
+      SB.displaySong(
+        { id: SB.CUSTOM_ARTIST_ID, name: resolved.artistName, isCustomAdded: true },
+        resolved.songIdx,
+        [resolved.title, resolved.credits, '', resolved.lyrics]
+      );
+      updatePlaylistNavStrip();
+      updateCurrentPlaylistBtn();
+      return true;
+    }
+    if (!resolved.artistObj) return false;
+    const shardData = await SB.loadShard(resolved.artistObj.shard);
+    const s = (shardData[String(resolved.artistObj.id)] || [])[resolved.songIdx];
+    if (s) {
+      SB.displaySong(resolved.artistObj, resolved.songIdx, s);
+      updatePlaylistNavStrip();
+      updateCurrentPlaylistBtn();
+      return true;
+    }
+    return false;
+  }
+
+  function initPlaylists() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY) || 'null'); } catch (e) {}
+    if (!Array.isArray(raw) || !raw.length) {
+      raw = [
+        { id: 'pl_laiko_1', name: 'Λαϊκό 1ο Σετ', items: [] },
+        { id: 'pl_entexno', name: 'Έντεχνο', items: [] },
+        { id: 'pl_medleys', name: 'Medley / 90s', items: [] }
+      ];
+      localStorage.setItem(PLAYLIST_STORAGE_KEY, JSON.stringify(raw));
+    }
+    return raw;
+  }
+
+  let playlists = initPlaylists();
+  let activePlaylistId = localStorage.getItem(ACTIVE_PL_STORAGE_KEY) || playlists[0].id;
+  if (!playlists.some(p => p.id === activePlaylistId)) activePlaylistId = playlists[0].id;
+  let playlistViewMode = false;
+
+  function getActivePlaylist() {
+    return playlists.find(p => p.id === activePlaylistId) || playlists[0];
+  }
+
+  window.__SB_IS_IN_ACTIVE_PL = function(aid, sidx) {
+    const pl = getActivePlaylist();
+    return Boolean(pl && pl.items.some(it => it.aid === aid && it.sidx === sidx));
+  };
+
+  function renderPlaylistSelect() {
+    const sel = document.getElementById('playlistSelect');
+    if (!sel) return;
+    sel.innerHTML = '';
+    playlists.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.items.length})`;
+      if (p.id === activePlaylistId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function getCurrentPlaylistIndex() {
+    const cur = SB && SB.currentSong;
+    const pl = getActivePlaylist();
+    if (!cur || !pl) return -1;
+    return pl.items.findIndex(it => it.aid === cur.artistId && it.sidx === cur.songIdx);
+  }
+
+  function getNextPlaylistItemInfo() {
+    const pl = getActivePlaylist();
+    if (!pl || !pl.items.length) return null;
+    const curIdx = getCurrentPlaylistIndex();
+    if (curIdx < 0 || curIdx + 1 >= pl.items.length) return null;
+    const nextItem = pl.items[curIdx + 1];
+    const resolved = resolveSongEntry(nextItem.aid, nextItem.sidx);
+    return {
+      index: curIdx + 1,
+      total: pl.items.length,
+      title: nextItem.customTitle || (resolved ? resolved.title : 'Επόμενο τραγούδι'),
+      artistName: resolved ? resolved.artistName : '',
+      medley: Boolean(pl.items[curIdx]?.medley || nextItem.medley)
+    };
+  }
+
+  function updateCurrentPlaylistBtn() {
+    const btn = document.getElementById('favCurrentBtn');
+    const cur = SB ? SB.currentSong : null;
+    if (!btn) return;
+    if (!cur) { btn.disabled = true; btn.textContent = '☆ Λίστα'; btn.classList.remove('active'); return; }
+    btn.disabled = false;
+    const pl = getActivePlaylist();
+    const inPl = Boolean(pl && pl.items.some(it => it.aid === cur.artistId && it.sidx === cur.songIdx));
+    btn.textContent = inPl ? '★ Στη Λίστα' : '☆ Λίστα';
+    btn.classList.toggle('active', inPl);
+  }
+
+  function persistPlaylists() {
+    localStorage.setItem(PLAYLIST_STORAGE_KEY, JSON.stringify(playlists));
+    localStorage.setItem(ACTIVE_PL_STORAGE_KEY, activePlaylistId);
+    const pl = getActivePlaylist();
+    document.getElementById('favCount').textContent = pl ? pl.items.length : 0;
+    renderPlaylistSelect();
+    updatePlaylistNavStrip();
+    updateCurrentPlaylistBtn();
+    if (SB && SB.currentSong) renderCurrentSongStage();
+  }
+
+  function toggleSongInActivePlaylist(artistId, songIdx) {
+    const pl = getActivePlaylist();
+    if (!pl) return;
+    const idx = pl.items.findIndex(it => it.aid === artistId && it.sidx === songIdx);
+    if (idx >= 0) { pl.items.splice(idx, 1); showToast(`Αφαιρέθηκε (${pl.name})`); }
+    else { pl.items.push({ aid: artistId, sidx: songIdx, medley: false }); showToast(`Προστέθηκε (${pl.name})`); }
+    persistPlaylists();
+    if (playlistViewMode) renderActivePlaylistView();
+  }
+
+  document.getElementById('favCurrentBtn').onclick = () => {
+    const cur = SB && SB.currentSong;
+    if (cur) toggleSongInActivePlaylist(cur.artistId, cur.songIdx);
+  };
+
+  function movePlaylistItem(index, delta) {
+    const pl = getActivePlaylist();
+    const target = index + delta;
+    if (!pl || target < 0 || target >= pl.items.length) return;
+    [pl.items[index], pl.items[target]] = [pl.items[target], pl.items[index]];
+    persistPlaylists();
+    renderActivePlaylistView();
+  }
+
+  function renderActivePlaylistView() {
+    playlistViewMode = true;
+    const pl = getActivePlaylist();
+    document.getElementById('songsPaneTitle').textContent = `▶ ${pl.name}`;
+    document.getElementById('songsCountLabel').textContent = pl.items.length;
+    SB.songsListEl.innerHTML = '';
+
+    if (!pl.items.length) {
+      SB.songsListEl.innerHTML = `<div class="empty-state" style="margin:28px 10px;font-size:12px;">Κενή playlist "${SB.escapeHtml(pl.name)}".<br><br>Πρόσθεσε τραγούδια με ☆ ή εισήγαγε δικούς σου στίχους από το <b>📂 Λίστες</b>.</div>`;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    pl.items.forEach((it, idx) => {
+      const resolved = resolveSongEntry(it.aid, it.sidx);
+      const baseTitle = resolved ? resolved.title : 'Τραγούδι';
+      const displayTitle = (it.customTitle && it.customTitle.trim()) ? it.customTitle.trim() : baseTitle;
+      const artistLabel = resolved ? resolved.artistName : '';
+      const isCustom = Boolean(resolved && resolved.isCustomAdded);
+      const cur = SB.currentSong;
+      const isSelected = cur && cur.artistId === it.aid && cur.songIdx === it.sidx;
+      const row = document.createElement('div');
+      row.className = 'item-row' + (isSelected ? ' selected' : '') + (it.medley ? ' medley-linked' : '');
+      row.innerHTML = `
+        <div style="flex:1;min-width:0;">
+          <div class="item-title">${idx + 1}. ${SB.escapeHtml(displayTitle)}${isCustom ? '<span class="custom-song-chip">Δικό μου</span>' : ''}${it.medley ? '<span class="medley-chip">MEDLEY →</span>' : ''}</div>
+          <div class="item-sub" style="color:var(--accent-gold);">${SB.escapeHtml(artistLabel)}</div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="order-btn medley-btn ${it.medley ? 'active' : ''}" title="Medley">🔗</button>
+          <button type="button" class="order-btn up-btn" title="Πάνω">↑</button>
+          <button type="button" class="order-btn dn-btn" title="Κάτω">↓</button>
+          <button type="button" class="fav-star starred" title="Αφαίρεση">★</button>
+        </div>
+      `;
+      row.querySelector('.medley-btn').onclick = (e) => {
+        e.stopPropagation();
+        pl.items[idx].medley = !pl.items[idx].medley;
+        persistPlaylists();
+        renderActivePlaylistView();
+      };
+      row.querySelector('.up-btn').onclick = (e) => { e.stopPropagation(); movePlaylistItem(idx, -1); };
+      row.querySelector('.dn-btn').onclick = (e) => { e.stopPropagation(); movePlaylistItem(idx, 1); };
+      row.querySelector('.fav-star').onclick = (e) => {
+        e.stopPropagation(); pl.items.splice(idx, 1); persistPlaylists(); renderActivePlaylistView();
+      };
+      row.onclick = async () => {
+        document.querySelectorAll('#songsList .item-row').forEach(r => r.classList.remove('selected'));
+        row.classList.add('selected');
+        await openResolvedSong(it.aid, it.sidx);
+      };
+      frag.appendChild(row);
+    });
+    SB.songsListEl.appendChild(frag);
+  }
+
+  SB.songsListEl.addEventListener('click', (e) => {
+    const star = e.target.closest('.fav-star');
+    if (star && !playlistViewMode) {
+      const rowEl = star.closest('.item-row');
+      const aidAttr = rowEl?.dataset.aid;
+      const sidxAttr = rowEl?.dataset.sidx;
+      const targetAid = aidAttr !== undefined ? Number(aidAttr) : SB.selectedArtistId;
+      if (sidxAttr !== undefined && targetAid !== null) {
+        e.stopImmediatePropagation();
+        toggleSongInActivePlaylist(targetAid, Number(sidxAttr));
+        const inPl = getActivePlaylist().items.some(it => it.aid === targetAid && it.sidx === Number(sidxAttr));
+        star.textContent = inPl ? '★' : '☆';
+        star.classList.toggle('starred', inPl);
+      }
+    }
+    setTimeout(() => { updatePlaylistNavStrip(); updateCurrentPlaylistBtn(); }, 30);
+  }, true);
+
+  function updatePlaylistNavStrip() {
+    const pl = getActivePlaylist();
+    const prevBtn = document.getElementById('plPrevBtn');
+    const nextBtn = document.getElementById('plNextBtn');
+    const posEl = document.getElementById('plPosLabel');
+    if (!pl || !prevBtn || !nextBtn || !posEl) return;
+    if (!pl.items.length) { posEl.textContent = '0/0'; prevBtn.disabled = true; nextBtn.disabled = true; return; }
+    const curIdx = getCurrentPlaylistIndex();
+    posEl.textContent = curIdx >= 0 ? `${curIdx + 1}/${pl.items.length}` : `—/${pl.items.length}`;
+    prevBtn.disabled = false; nextBtn.disabled = false;
+  }
+
+  async function jumpPlaylistSong(step) {
+    const pl = getActivePlaylist();
+    if (!pl || !pl.items.length) { showToast('Κενή playlist'); return; }
+    let curIdx = getCurrentPlaylistIndex();
+    curIdx = curIdx < 0 ? (step > 0 ? 0 : pl.items.length - 1) : (curIdx + step + pl.items.length) % pl.items.length;
+    const target = pl.items[curIdx];
+    const ok = await openResolvedSong(target.aid, target.sidx);
+    if (ok && playlistViewMode) renderActivePlaylistView();
+  }
+
+  document.getElementById('plPrevBtn').onclick = () => jumpPlaylistSong(-1);
+  document.getElementById('plNextBtn').onclick = () => jumpPlaylistSong(1);
+  document.getElementById('viewActivePlaylistBtn').onclick = () => renderActivePlaylistView();
+  document.getElementById('favFilterBtn').onclick = () => {
+    SB.showOnlyFavs = !SB.showOnlyFavs;
+    document.getElementById('favFilterBtn').classList.toggle('active', SB.showOnlyFavs);
+    if (SB.showOnlyFavs) renderActivePlaylistView();
+  };
+  document.getElementById('playlistSelect').onchange = (e) => {
+    activePlaylistId = e.target.value;
+    persistPlaylists();
+    renderActivePlaylistView();
+  };
+
+  // HELPER: CREATE ADDED SONG + OPTIONAL ADD TO ACTIVE PLAYLIST
+  let uniqueSidxCounter = 0;
+  function generateUniqueSongSidx() {
+    uniqueSidxCounter = (uniqueSidxCounter + 1) % 1000;
+    let candidate = Date.now() * 1000 + uniqueSidxCounter;
+    while (SB.addedSongBySidx.has(candidate)) {
+      candidate += 1;
+    }
+    return candidate;
+  }
+
+  function createCustomAddedSong({ artistName, title, credits = '', notes = '', lyrics = '', addToActivePlaylist = true, openOnStage = false }) {
+    const cleanTitle = String(title || '').trim();
+    const cleanLyrics = String(lyrics || '').trim();
+    if (!cleanTitle || !cleanLyrics) return null;
+
+    const cleanArtist = String(artistName || '').trim() || 'Προσωπικό Ρεπερτόριο';
+    const cleanCredits = String(credits || '').trim();
+    const cleanNotes = String(notes || '').trim();
+    const sidx = generateUniqueSongSidx();
+    const nowIso = new Date().toISOString();
+
+    const newEntry = {
+      uid: `added_${sidx}`,
+      sidx,
+      artistName: cleanArtist,
+      title: cleanTitle,
+      credits: cleanCredits,
+      notes: cleanNotes,
+      lyrics: cleanLyrics,
+      createdAt: nowIso,
+      updatedAt: nowIso
+    };
+
+    SB.addedSongs.unshift(newEntry);
+    SB.saveAddedSongs();
+
+    if (cleanNotes) {
+      customSongsMap[getSongKey(SB.CUSTOM_ARTIST_ID, sidx)] = {
+        notes: cleanNotes,
+        credits: cleanCredits,
+        lyrics: cleanLyrics,
+        updatedAt: nowIso
+      };
+      saveCustomSongsMap();
+    }
+
+    if (addToActivePlaylist) {
+      const pl = getActivePlaylist();
+      if (pl && !pl.items.some(it => it.aid === SB.CUSTOM_ARTIST_ID && it.sidx === sidx)) {
+        pl.items.push({ aid: SB.CUSTOM_ARTIST_ID, sidx, medley: false });
+      }
+      persistPlaylists();
+    }
+
+    if (openOnStage) {
+      SB.displaySong(
+        { id: SB.CUSTOM_ARTIST_ID, name: cleanArtist, isCustomAdded: true },
+        sidx,
+        [cleanTitle, cleanCredits, '', cleanLyrics]
+      );
+      updatePlaylistNavStrip();
+      updateCurrentPlaylistBtn();
+    }
+
+    return newEntry;
+  }
+
+  function parseImportedLyricsFileContent(filename, rawContent) {
+    const baseName = String(filename || 'Νέο Τραγούδι').replace(/\.[^.]+$/, '').trim();
+    let artistName = 'Προσωπικό Ρεπερτόριο';
+    let title = baseName;
+    let credits = '';
+    let notes = '';
+
+    const dashParts = baseName.split(/\s+-\s+/);
+    if (dashParts.length >= 2 && dashParts[0].trim() && dashParts[1].trim()) {
+      artistName = dashParts[0].trim();
+      title = dashParts.slice(1).join(' - ').trim();
+    }
+
+    const lines = String(rawContent || '').replace(/\r\n?/g, '\n').split('\n');
+    const bodyLines = [];
+    for (const line of lines) {
+      const mTitle = line.match(/^\s*\{(?:title|t)\s*:\s*(.+?)\}\s*$/i);
+      if (mTitle) { title = mTitle[1].trim(); continue; }
+      const mArtist = line.match(/^\s*\{(?:artist|subtitle|st|a)\s*:\s*(.+?)\}\s*$/i);
+      if (mArtist) { artistName = mArtist[1].trim(); continue; }
+      const mCredits = line.match(/^\s*\{(?:composer|lyricist|credits)\s*:\s*(.+?)\}\s*$/i);
+      if (mCredits) { credits = credits ? `${credits} • ${mCredits[1].trim()}` : mCredits[1].trim(); continue; }
+      const mKey = line.match(/^\s*\{(?:key|tempo|capo|comment|c)\s*:\s*(.+?)\}\s*$/i);
+      if (mKey) { notes = notes ? `${notes} | ${mKey[1].trim()}` : mKey[1].trim(); continue; }
+      const cleanedLine = line.replace(/^\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]\s*/g, '');
+      bodyLines.push(cleanedLine);
+    }
+
+    const lyrics = bodyLines.join('\n').trim();
+    return { artistName, title, credits, notes, lyrics };
+  }
+
+  const plModal = document.getElementById('playlistModal');
+
+  function renderAddedSongsManagerList() {
+    const box = document.getElementById('addedSongsManagerBox');
+    const badge = document.getElementById('addedSongsCountBadge');
+    if (badge) badge.textContent = String(SB.addedSongs.length);
+    if (!box) return;
+    if (!SB.addedSongs.length) {
+      box.innerHTML = `<div class="item-sub" style="text-align:center;padding:8px;">Δεν υπάρχουν ακόμη καταχωρημένα δικά σου τραγούδια.</div>`;
+      return;
+    }
+    box.innerHTML = '';
+    SB.addedSongs.forEach((asong) => {
+      const row = document.createElement('div');
+      row.className = 'sb-row-flex';
+      row.style.justifyContent = 'space-between';
+      row.style.borderBottom = '1px solid var(--border)';
+      row.style.paddingBottom = '5px';
+      row.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div class="item-title" style="font-size:12px;">${SB.escapeHtml(asong.title)}</div>
+          <div class="item-sub">${SB.escapeHtml(asong.artistName || 'Προσωπικό Ρεπερτόριο')}</div>
+        </div>
+        <div class="row-actions" style="gap:4px;">
+          <button type="button" class="mini-btn open-added-btn" title="Άνοιγμα στη σκηνή">👁</button>
+          <button type="button" class="mini-btn add-pl-added-btn" title="Προσθήκη στην ενεργή λίστα">+ Λίστα</button>
+          <button type="button" class="mini-btn danger del-added-btn" title="Διαγραφή">🗑</button>
+        </div>
+      `;
+      row.querySelector('.open-added-btn').onclick = async () => {
+        plModal.classList.remove('open');
+        await openResolvedSong(SB.CUSTOM_ARTIST_ID, asong.sidx);
+      };
+      row.querySelector('.add-pl-added-btn').onclick = () => {
+        const pl = getActivePlaylist();
+        if (!pl) return;
+        if (!pl.items.some(it => it.aid === SB.CUSTOM_ARTIST_ID && it.sidx === asong.sidx)) {
+          pl.items.push({ aid: SB.CUSTOM_ARTIST_ID, sidx: asong.sidx, medley: false });
+          persistPlaylists();
+          if (playlistViewMode) renderActivePlaylistView();
+          syncPlaylistModalInputs();
+          showToast(`Προστέθηκε στο «${pl.name}»`);
+        } else {
+          showToast('Υπάρχει ήδη στη λίστα');
+        }
+      };
+      row.querySelector('.del-added-btn').onclick = () => {
+        const idx = SB.addedSongs.findIndex(x => x.sidx === asong.sidx);
+        if (idx >= 0) SB.addedSongs.splice(idx, 1);
+        SB.saveAddedSongs();
+        delete customSongsMap[getSongKey(SB.CUSTOM_ARTIST_ID, asong.sidx)];
+        saveCustomSongsMap();
+        playlists.forEach(p => {
+          p.items = p.items.filter(it => !(it.aid === SB.CUSTOM_ARTIST_ID && it.sidx === asong.sidx));
+        });
+        persistPlaylists();
+        if (playlistViewMode) renderActivePlaylistView();
+        syncPlaylistModalInputs();
+        renderAddedSongsManagerList();
+        showToast('Διαγράφηκε');
+      };
+      box.appendChild(row);
+    });
+  }
+
+  function updateBackupStatsOverview() {
+    const editedCount = Object.keys(customSongsMap || {}).length;
+    const activePedalCount = Object.values(pedalBindings || {}).filter(b => b && (b.key || b.midi)).length;
+    const genderCount = Object.keys(genderOverrides || {}).length;
+    const elPl = document.getElementById('statPlCount');
+    const elAdd = document.getElementById('statAddedCount');
+    const elEd = document.getElementById('statEditedCount');
+    const elPed = document.getElementById('statPedalCount');
+    const elGen = document.getElementById('statGenderCount');
+    const elSet = document.getElementById('statSettingsInfo');
+    if (elPl) elPl.textContent = String(playlists.length);
+    if (elAdd) elAdd.textContent = String(SB.addedSongs.length);
+    if (elEd) elEd.textContent = String(editedCount);
+    if (elPed) elPed.textContent = String(activePedalCount);
+    if (elGen) elGen.textContent = String(genderCount);
+    if (elSet) {
+      const delayVal = localStorage.getItem('sb_v4_scroll_delay') || '12';
+      const curTheme = localStorage.getItem('sb_v4_theme_mode') || 'dark';
+      elSet.textContent = `${delayVal}s • ${curTheme}`;
+    }
+  }
+
+  function syncPlaylistModalInputs() {
+    const pl = getActivePlaylist();
+    const plName = pl ? pl.name : '';
+    document.getElementById('mgrCurrentPlName').textContent = plName;
+    const targetLbl = document.getElementById('importTargetPlLabel');
+    if (targetLbl) targetLbl.textContent = plName;
+    document.getElementById('renamePlaylistInput').value = plName;
+    document.getElementById('deletePlaylistBtn').disabled = playlists.length <= 1;
+    const badge = document.getElementById('addedSongsCountBadge');
+    if (badge) badge.textContent = String(SB.addedSongs.length);
+    updateBackupStatsOverview();
+  }
+
+  document.getElementById('openPlaylistMgrBtn').onclick = () => {
+    syncPlaylistModalInputs();
+    renderAddedSongsManagerList();
+    plModal.classList.add('open');
+  };
+  document.getElementById('closePlaylistModalBtn').onclick = () => plModal.classList.remove('open');
+  plModal.addEventListener('click', (e) => { if (e.target === plModal) plModal.classList.remove('open'); });
+
+  document.getElementById('toggleQuickPasteLyricsBtn').onclick = () => {
+    const box = document.getElementById('quickPasteLyricsBox');
+    if (!box) return;
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  };
+
+  document.getElementById('manageAddedSongsToggleBtn').onclick = () => {
+    const box = document.getElementById('addedSongsManagerBox');
+    if (!box) return;
+    const show = box.style.display === 'none';
+    box.style.display = show ? 'block' : 'none';
+    if (show) renderAddedSongsManagerList();
+  };
+
+  document.getElementById('saveQuickImportToPlBtn').onclick = () => {
+    const title = (document.getElementById('quickImportTitleInput').value || '').trim();
+    const artistName = (document.getElementById('quickImportArtistInput').value || '').trim();
+    const notes = (document.getElementById('quickImportNotesInput').value || '').trim();
+    const lyrics = (document.getElementById('quickImportLyricsArea').value || '').trim();
+    if (!title || !lyrics) {
+      showToast('Συμπλήρωσε τίτλο και στίχους');
+      return;
+    }
+    const created = createCustomAddedSong({
+      artistName,
+      title,
+      notes,
+      lyrics,
+      addToActivePlaylist: true,
+      openOnStage: true
+    });
+    if (created) {
+      document.getElementById('quickImportTitleInput').value = '';
+      document.getElementById('quickImportArtistInput').value = '';
+      document.getElementById('quickImportNotesInput').value = '';
+      document.getElementById('quickImportLyricsArea').value = '';
+      syncPlaylistModalInputs();
+      renderAddedSongsManagerList();
+      renderActivePlaylistView();
+      showToast(`Εισήχθη στη λίστα «${getActivePlaylist().name}»`);
+    }
+  };
+
+  document.getElementById('importLyricsTextFilesInput').onchange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let importedCount = 0;
+    let lastCreated = null;
+    for (const file of files) {
+      try {
+        const text = await file.text();
+        const parsed = parseImportedLyricsFileContent(file.name, text);
+        if (parsed.lyrics) {
+          const created = createCustomAddedSong({
+            artistName: parsed.artistName,
+            title: parsed.title,
+            credits: parsed.credits,
+            notes: parsed.notes,
+            lyrics: parsed.lyrics,
+            addToActivePlaylist: true,
+            openOnStage: false
+          });
+          if (created) {
+            importedCount += 1;
+            lastCreated = created;
+          }
+        }
+      } catch (err) {}
+    }
+    e.target.value = '';
+    if (importedCount > 0) {
+      syncPlaylistModalInputs();
+      renderAddedSongsManagerList();
+      renderActivePlaylistView();
+      if (lastCreated) {
+        await openResolvedSong(SB.CUSTOM_ARTIST_ID, lastCreated.sidx);
+      }
+      showToast(`Εισήχθησαν ${importedCount} τραγούδια στη λίστα «${getActivePlaylist().name}»`);
+    } else {
+      showToast('Δεν βρέθηκαν έγκυροι στίχοι στα αρχεία');
+    }
+  };
+
+  document.getElementById('createPlaylistBtn').onclick = () => {
+    const inp = document.getElementById('newPlaylistNameInput');
+    const name = (inp.value || '').trim();
+    if (!name) return;
+    const id = 'pl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    playlists.push({ id, name, items: [] });
+    activePlaylistId = id; inp.value = '';
+    persistPlaylists(); syncPlaylistModalInputs();
+    if (playlistViewMode) renderActivePlaylistView();
+  };
+  document.getElementById('renamePlaylistBtn').onclick = () => {
+    const pl = getActivePlaylist();
+    const newName = (document.getElementById('renamePlaylistInput').value || '').trim();
+    if (!pl || !newName) return;
+    pl.name = newName; persistPlaylists(); syncPlaylistModalInputs();
+    if (playlistViewMode) renderActivePlaylistView();
+  };
+  document.getElementById('deletePlaylistBtn').onclick = () => {
+    if (playlists.length <= 1) return;
+    const pl = getActivePlaylist();
+    playlists = playlists.filter(p => p.id !== pl.id);
+    activePlaylistId = playlists[0].id;
+    persistPlaylists(); syncPlaylistModalInputs();
+    if (playlistViewMode) renderActivePlaylistView();
+  };
+
+  function downloadJsonFile(payload, filename) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('exportActivePlaylistBtn').onclick = () => {
+    const pl = getActivePlaylist();
+    const referencedAdded = SB.addedSongs.filter(as => pl.items.some(it => it.aid === SB.CUSTOM_ARTIST_ID && it.sidx === as.sidx));
+    const referencedCustomNotes = {};
+    pl.items.forEach(it => {
+      const k = `${it.aid}:${it.sidx}`;
+      if (customSongsMap[k]) referencedCustomNotes[k] = customSongsMap[k];
+    });
+    downloadJsonFile({
+      app: 'EllinikoSongbookV4.2',
+      exportType: 'single_playlist',
+      exportedAt: new Date().toISOString(),
+      playlists: [pl],
+      addedSongs: referencedAdded,
+      customSongs: referencedCustomNotes
+    }, `${(pl.name || 'playlist').replace(/[^a-zA-Z0-9α-ωΑ-Ω_-]+/g, '_')}.json`);
+  };
+
+  document.getElementById('searchInput').addEventListener('input', () => { playlistViewMode = false; setTimeout(renderStageArtists, 160); });
+  document.getElementById('searchMode').addEventListener('change', () => setTimeout(renderStageArtists, 20));
+  document.getElementById('clearSearchBtn').addEventListener('click', () => setTimeout(renderStageArtists, 20));
+  document.getElementById('alphaBar').addEventListener('click', () => { playlistViewMode = false; setTimeout(renderStageArtists, 20); });
+
+  renderStageArtists();
+  persistPlaylists();
+
+  // PEDAL CONTROLLER
+  const PEDAL_STORAGE_KEY = 'sb_v4_pedal_bindings';
+  const ACTIONS = [
+    { id: 'NEXT_SONG', label: '⏭ Επόμενο τραγούδι' },
+    { id: 'PREV_SONG', label: '⏮ Προηγούμενο τραγούδι' },
+    { id: 'TOGGLE_SCROLL', label: '▶/⏸ Auto-Scroll' },
+    { id: 'SCROLL_DOWN', label: '⬇ Κύλιση κάτω' },
+    { id: 'SCROLL_UP', label: '⬆ Κύλιση πάνω' }
+  ];
+  const DEFAULT_BINDINGS = {
+    NEXT_SONG: { key: 'PageDown', midi: null },
+    PREV_SONG: { key: 'PageUp', midi: null },
+    TOGGLE_SCROLL: { key: '', midi: null },
+    SCROLL_DOWN: { key: 'ArrowDown', midi: null },
+    SCROLL_UP: { key: 'ArrowUp', midi: null }
+  };
+  let pedalBindings = JSON.parse(localStorage.getItem(PEDAL_STORAGE_KEY) || 'null') || JSON.parse(JSON.stringify(DEFAULT_BINDINGS));
+  let learnTarget = null;
+
+  function savePedalBindings() { localStorage.setItem(PEDAL_STORAGE_KEY, JSON.stringify(pedalBindings)); }
+  function updatePedalSignalIndicators(signalSummary) {
+    const liveBadge = document.getElementById('pedalLiveSignalBadge');
+    const detailLog = document.getElementById('pedalDetailSignalLog');
+    if (liveBadge) liveBadge.textContent = `Live Σήμα: ${signalSummary}`;
+    if (detailLog) detailLog.textContent = `Τελευταίο σήμα: ${signalSummary}`;
+  }
+
+  function executeStageAction(actionId) {
+    if (actionId === 'NEXT_SONG') return jumpPlaylistSong(1);
+    if (actionId === 'PREV_SONG') return jumpPlaylistSong(-1);
+    if (actionId === 'TOGGLE_SCROLL') return document.getElementById('autoScrollBtn')?.click();
+    const container = document.getElementById('lyricsContainer');
+    if (!container) return;
+    if (actionId === 'SCROLL_DOWN') {
+      if (SB.scrollDelayTimer || SB.scrollTimer) return SB.shiftScrollPosition(1);
+      container.scrollTop += 140;
+    }
+    if (actionId === 'SCROLL_UP') {
+      if (SB.scrollDelayTimer || SB.scrollTimer) return SB.shiftScrollPosition(-1);
+      container.scrollTop -= 140;
+    }
+  }
+
+  function renderPedalTable() {
+    const tbody = document.getElementById('pedalBindingsBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    ACTIONS.forEach(act => {
+      const b = pedalBindings[act.id] || { key: '', midi: null };
+      const isKeyLearn = learnTarget?.actionId === act.id && learnTarget?.mode === 'key';
+      const isMidiLearn = learnTarget?.actionId === act.id && learnTarget?.mode === 'midi';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><b>${act.label}</b></td>
+        <td><span class="status-badge">${SB.escapeHtml(b.key || '—')}</span></td>
+        <td><span class="status-badge">${SB.escapeHtml(b.midi ? `${b.midi.type} #${b.midi.data1}` : '—')}</span></td>
+        <td>
+          <div class="row-actions">
+            <button type="button" class="mini-btn key-learn-btn ${isKeyLearn ? 'learning-active' : ''}">${isKeyLearn ? '...' : '⌨ Key'}</button>
+            <button type="button" class="mini-btn midi-learn-btn ${isMidiLearn ? 'learning-active' : ''}">${isMidiLearn ? '...' : '🎹 MIDI'}</button>
+            <button type="button" class="mini-btn clr-btn">✕</button>
+          </div>
+        </td>
+      `;
+      tr.querySelector('.key-learn-btn').onclick = () => { learnTarget = { actionId: act.id, mode: 'key' }; renderPedalTable(); };
+      tr.querySelector('.midi-learn-btn').onclick = () => { learnTarget = { actionId: act.id, mode: 'midi' }; renderPedalTable(); };
+      tr.querySelector('.clr-btn').onclick = () => { pedalBindings[act.id] = { key: '', midi: null }; savePedalBindings(); renderPedalTable(); };
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = e.target?.tagName?.toLowerCase() || '';
+    const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
+    if (learnTarget?.mode === 'key') {
+      e.preventDefault();
+      pedalBindings[learnTarget.actionId] = pedalBindings[learnTarget.actionId] || { key: '', midi: null };
+      pedalBindings[learnTarget.actionId].key = e.key;
+      savePedalBindings();
+      learnTarget = null; renderPedalTable();
+      return;
+    }
+    if (isTyping || plModal.classList.contains('open')) return;
+    const matchedAct = ACTIONS.find(act => pedalBindings[act.id]?.key && e.key === pedalBindings[act.id].key) || null;
+    updatePedalSignalIndicators(`Key "${e.key}"`);
+    if (pedalModal.classList.contains('open')) return;
+    if (matchedAct) {
+      if (['PageDown','PageUp','ArrowDown','ArrowUp',' '].includes(e.key)) e.preventDefault();
+      executeStageAction(matchedAct.id);
+    }
+  });
+
+  function handleMidiMessage(msg) {
+    const [status = 0, d1 = 0, d2 = 0] = msg.data || [];
+    const cmd = status & 0xf0;
+    let type = null;
+    if (cmd === 0xb0 && d2 > 0) type = 'CC';
+    else if (cmd === 0xc0) type = 'PC';
+    else if (cmd === 0x90 && d2 > 0) type = 'Note';
+    if (!type) return;
+    updatePedalSignalIndicators(`MIDI ${type} #${d1}`);
+    if (learnTarget?.mode === 'midi') {
+      pedalBindings[learnTarget.actionId] = pedalBindings[learnTarget.actionId] || { key: '', midi: null };
+      pedalBindings[learnTarget.actionId].midi = { type, data1: d1 };
+      savePedalBindings(); learnTarget = null; renderPedalTable(); return;
+    }
+    for (const act of ACTIONS) {
+      const b = pedalBindings[act.id];
+      if (b?.midi && b.midi.type === type && b.midi.data1 === d1) { executeStageAction(act.id); break; }
+    }
+  }
+
+  if (navigator.requestMIDIAccess) {
+    navigator.requestMIDIAccess().then((access) => {
+      const badge = document.getElementById('midiStatusBadge');
+      const sync = () => {
+        const inputs = Array.from(access.inputs.values());
+        inputs.forEach(inp => { inp.onmidimessage = handleMidiMessage; });
+        if (badge) {
+          badge.textContent = inputs.length ? `MIDI: ${inputs.map(i => i.name).join(', ')}` : 'MIDI: Αναμονή';
+          badge.classList.toggle('ok', inputs.length > 0);
+        }
+      };
+      sync(); access.onstatechange = sync;
+    }).catch(() => {});
+  }
+
+  const pedalModal = document.getElementById('pedalModal');
+  document.getElementById('pedalModalBtn').onclick = () => { learnTarget = null; renderPedalTable(); pedalModal.classList.add('open'); };
+  document.getElementById('closePedalModalBtn').onclick = () => { learnTarget = null; pedalModal.classList.remove('open'); };
+  pedalModal.addEventListener('click', (e) => { if (e.target === pedalModal) { learnTarget = null; pedalModal.classList.remove('open'); } });
+  document.getElementById('resetPedalDefaultsBtn').onclick = () => {
+    pedalBindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS));
+    savePedalBindings(); renderPedalTable();
+  };
+
+  // STAGE RENDERER, NOTES, CREDITS & UNDO
+  const CUSTOM_SONGS_KEY = 'sb_v4_custom_songs';
+  let customSongsMap = {};
+  try { customSongsMap = JSON.parse(localStorage.getItem(CUSTOM_SONGS_KEY) || '{}') || {}; } catch (e) {}
+  const songUndoStacks = new Map();
+  let isEditingCurrentSong = false;
+
+  function saveCustomSongsMap() { localStorage.setItem(CUSTOM_SONGS_KEY, JSON.stringify(customSongsMap)); }
+  function getSongKey(artistId, songIdx) { return `${artistId}:${songIdx}`; }
+  function pushUndoSnapshot(artistId, songIdx, snapshot) {
+    const k = getSongKey(artistId, songIdx);
+    const stack = songUndoStacks.get(k) || [];
+    stack.push({
+      notes: snapshot.notes ?? '',
+      credits: snapshot.credits ?? '',
+      lyrics: snapshot.lyrics ?? ''
+    });
+    if (stack.length > 25) stack.shift();
+    songUndoStacks.set(k, stack);
+  }
+
+  function updateSongEditButtons() {
+    const editBtn = document.getElementById('editSongBtn');
+    const undoBtn = document.getElementById('undoSongBtn');
+    const resetBtn = document.getElementById('resetSongBtn');
+    const cur = SB ? SB.currentSong : null;
+    if (!editBtn || !undoBtn || !resetBtn) return;
+    if (!cur) { editBtn.disabled = true; undoBtn.disabled = true; resetBtn.disabled = true; return; }
+    const k = getSongKey(cur.artistId, cur.songIdx);
+    editBtn.disabled = false;
+    editBtn.classList.toggle('active', isEditingCurrentSong);
+    editBtn.textContent = isEditingCurrentSong ? '✓ Κλείσιμο' : '✏️ Σημειώσεις';
+    undoBtn.disabled = (songUndoStacks.get(k) || []).length === 0;
+    resetBtn.disabled = !customSongsMap[k];
+  }
+
+  function isChordLineWithSpaces(rawLine) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) return false;
+    if (/[\[\(][^\[\]\(\)]+[\]\)]/.test(trimmed)) {
+      const bracketMatches = trimmed.match(/([\[\(])([^\[\]\(\)]+?)([\]\)])/g) || [];
+      const bracketChordsValid = bracketMatches.length > 0 && bracketMatches.every(m => {
+        const inner = m.slice(1, -1).trim().split(/\s+/).filter(Boolean);
+        return inner.length > 0 && inner.every(p => CONCAT_CHORDS_EXACT_RE.test(p));
+      });
+      const withoutBrackets = trimmed.replace(/([\[\(])([^\[\]\(\)]+?)([\]\)])/g, '').trim();
+      if (bracketChordsValid && withoutBrackets.length === 0) return true;
+    }
+    const tokens = trimmed.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return false;
+    const chordCount = tokens.filter(t => {
+      const core = t.replace(/^[|\/,.:;!?-]+|[|\/,.:;!?-]+$/g, '');
+      return core.length > 0 && CONCAT_CHORDS_EXACT_RE.test(core);
+    }).length;
+    return (chordCount / tokens.length) >= 0.60;
+  }
+
+  function extractChordsFromLine(rawChordLine) {
+    const results = [];
+    const tokenRegex = /\S+/g;
+    let match;
+
+    while ((match = tokenRegex.exec(rawChordLine)) !== null) {
+      const chunk = match[0];
+      const startPos = match.index;
+      const m = chunk.match(/^([|\/,.:;!?]*)(.*?)([|\/,.:;!?]*)$/);
+      if (!m) continue;
+
+      let [, lead, core, trail] = m;
+      while (trail && (trail[0] === '+' || trail[0] === '-') && CONCAT_CHORDS_EXACT_RE.test(core + trail[0])) {
+        core += trail[0];
+        trail = trail.slice(1);
+      }
+
+      if (core && CONCAT_CHORDS_EXACT_RE.test(core)) {
+        const splitChords = splitConcatenatedChordToken(core);
+        splitChords.forEach((ch, idx) => {
+          results.push({
+            chord: ch,
+            charIndex: startPos + idx * 3
+          });
+        });
+      }
+    }
+
+    return results;
+  }
+
+  function findBestLyricAnchorIndex(lyricLine, chordPos, chordLineLen) {
+    if (!lyricLine || !lyricLine.length) return 0;
+    const safeChordLen = Math.max(chordLineLen, 1);
+    const ratio = Math.max(0, Math.min(1, chordPos / safeChordLen));
+    let approxIdx = Math.round(ratio * lyricLine.length);
+    approxIdx = Math.max(0, Math.min(lyricLine.length - 1, approxIdx));
+
+    if (lyricLine[approxIdx] !== ' ') {
+      let wordStart = approxIdx;
+      while (wordStart > 0 && lyricLine[wordStart - 1] !== ' ') {
+        wordStart--;
+      }
+      let nextWordStart = approxIdx;
+      while (nextWordStart < lyricLine.length && lyricLine[nextWordStart] !== ' ') {
+        nextWordStart++;
+      }
+      while (nextWordStart < lyricLine.length && lyricLine[nextWordStart] === ' ') {
+        nextWordStart++;
+      }
+
+      if (nextWordStart < lyricLine.length && (nextWordStart - approxIdx) <= 2) {
+        return nextWordStart;
+      }
+      return wordStart;
+    }
+
+    let nonSpace = approxIdx;
+    while (nonSpace < lyricLine.length && lyricLine[nonSpace] === ' ') {
+      nonSpace++;
+    }
+    return nonSpace < lyricLine.length ? nonSpace : Math.max(0, lyricLine.length - 1);
+  }
+
+  function buildAlignedChordLineHtml(chordLineRaw, lyricLineRaw) {
+    const chords = extractChordsFromLine(chordLineRaw);
+    if (!chords.length) {
+      return `<span class="chord-above-line">${highlightChordsInEscapedHtml(SB.escapeHtml(chordLineRaw), '')}</span>`;
+    }
+
+    const chordLineLen = chordLineRaw.length;
+    const placed = chords.map((item) => {
+      const anchorIdx = findBestLyricAnchorIndex(lyricLineRaw, item.charIndex, chordLineLen);
+      return {
+        chord: item.chord,
+        col: anchorIdx
+      };
+    });
+
+    placed.sort((a, b) => a.col - b.col);
+
+    let html = '';
+    let currentCol = 0;
+
+    for (let i = 0; i < placed.length; i++) {
+      const item = placed[i];
+      const targetCol = Math.max(item.col, currentCol);
+      const spacesNeeded = Math.max(0, targetCol - currentCol);
+
+      if (spacesNeeded > 0) {
+        html += ' '.repeat(spacesNeeded);
+        currentCol += spacesNeeded;
+      }
+
+      const badgeText = SB.escapeHtml(item.chord);
+      html += `<span class="chord-token">${badgeText}</span>`;
+      currentCol += item.chord.length + 1;
+    }
+
+    return `<span class="chord-above-line">${html}</span>`;
+  }
+
+  function highlightChordsInEscapedHtml(escapedLine, rawLine = '') {
+    if (!escapedLine) return '';
+    if (rawLine && isChordLineWithSpaces(rawLine)) {
+      return buildAlignedChordLineHtml(rawLine, rawLine);
+    }
+
+    let html = escapedLine.replace(/(\[|\()([^\[\]\(\)]+?)(\]|\))/g, (m, o, inner, cl) => {
+      const parts = inner.trim().split(/\s+/).filter(Boolean);
+      if (parts.length > 0 && parts.every(p => CONCAT_CHORDS_EXACT_RE.test(p))) {
+        const expanded = parts.flatMap(p => splitConcatenatedChordToken(p));
+        return `<span class="chord-token">${o}${expanded.join(' ')}${cl}</span>`;
+      }
+      return m;
+    });
+
+    const segments = html.split(/(<[^>]+>)/g);
+    html = segments.map(seg => {
+      if (!seg || seg.startsWith('<')) return seg;
+      return seg.replace(/\S+/g, chunk => {
+        const m = chunk.match(/^([|\/,.:;!?]*)(.*?)([|\/,.:;!?]*)$/);
+        if (!m) return chunk;
+        let [, lead, core, trail] = m;
+        while (trail && (trail[0] === '+' || trail[0] === '-') && CONCAT_CHORDS_EXACT_RE.test(core + trail[0])) {
+          core += trail[0];
+          trail = trail.slice(1);
+        }
+        if (core && CONCAT_CHORDS_EXACT_RE.test(core)) {
+          const splitChords = splitConcatenatedChordToken(core);
+          const badges = splitChords.map(c => `<span class="chord-token">${c}</span>`).join(' ');
+          return `${lead}${badges}${trail}`;
+        }
+        return chunk;
+      });
+    }).join('');
+
+    return html;
+  }
+
+  function formatStructuredLyricsHtml(rawText) {
+    if (!rawText) {
+      return '<div class="empty-state"><p>Δεν υπάρχουν στίχοι για αυτό το τραγούδι.</p></div>';
+    }
+
+    const cleaned = String(rawText).replace(/\r\n?/g, '\n').trim();
+    const blocks = cleaned.split(/\n\s*\n+/).filter(Boolean);
+
+    return blocks.map(block => {
+      const lines = block.split('\n').map(l => l.trimEnd());
+      const renderedParts = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const curLine = lines[i];
+        const nextLine = i + 1 < lines.length ? lines[i + 1] : null;
+
+        if (isChordLineWithSpaces(curLine) && nextLine !== null && !isChordLineWithSpaces(nextLine) && nextLine.trim() !== '') {
+          const chordLineHtml = buildAlignedChordLineHtml(curLine, nextLine);
+          const lyricLineHtml = `<span class="lyric-below-line">${highlightChordsInEscapedHtml(SB.escapeHtml(nextLine), nextLine)}</span>`;
+          renderedParts.push(
+            `<div class="chord-lyric-pair">${chordLineHtml}${lyricLineHtml}</div>`
+          );
+          i += 2;
+          continue;
+        }
+
+        if (isChordLineWithSpaces(curLine)) {
+          renderedParts.push(
+            `<div class="chord-lyric-pair">${buildAlignedChordLineHtml(curLine, curLine)}</div>`
+          );
+          i += 1;
+          continue;
+        }
+
+        renderedParts.push(
+          `<div class="chord-lyric-pair"><span class="lyric-below-line">${highlightChordsInEscapedHtml(SB.escapeHtml(curLine), curLine)}</span></div>`
+        );
+        i += 1;
+      }
+
+      return `<div class="lyrics-stanza" style="margin-bottom:1.25em;">${renderedParts.join('')}</div>`;
+    }).join('');
+  }
+
+  function renderCurrentSongStage() {
+    const cur = SB ? SB.currentSong : null;
+    if (!cur) return;
+    const k = getSongKey(cur.artistId, cur.songIdx);
+    const custom = customSongsMap[k];
+    const activeNotes = custom && typeof custom.notes === 'string' ? custom.notes : '';
+    const baseLyrics = (custom && typeof custom.lyrics === 'string' && custom.lyrics.length) ? custom.lyrics : cur.originalLyrics;
+    const activeCredits = (custom && typeof custom.credits === 'string') ? custom.credits : (cur.originalCredits ?? cur.credits ?? '');
+
+    const transposedLyrics = transposeTextWithChords(baseLyrics, transposeSemitones);
+    const transposedNotes = transposeTextWithChords(activeNotes, transposeSemitones);
+    cur.notes = activeNotes;
+    cur.credits = activeCredits;
+    cur.lyrics = transposedLyrics;
+
+    const container = document.getElementById('lyricsContainer');
+    const prevScroll = container.scrollTop;
+
+    const safeBannerHtml = `
+      <div class="safe-banner ${SB.safeScrollPaused ? 'active' : ''}" id="safeScrollBanner">
+        <span>🛡 <b>Safe Scroll:</b> Παύση αυτόματης κύλισης λόγω χειροκίνητης κίνησης.</span>
+        <div class="row-actions">
+          <button type="button" class="mini-btn" id="safeResumeBtn">▶ Συνέχεια</button>
+          <button type="button" class="mini-btn" id="safeTopBtn">↑ Αρχή</button>
+        </div>
+      </div>
+    `;
+
+    const editPanelHtml = isEditingCurrentSong ? `
+      <div class="song-edit-panel" id="songEditPanel">
+        <label for="stageNotesInput">🎵 Τόνος / Συγχορδίες / Σημειώσεις Σκηνής</label>
+        <textarea id="stageNotesInput" class="stage-notes-input" rows="2">${SB.escapeHtml(activeNotes)}</textarea>
+        <label for="stageCreditsInput">✍️ Δημιουργοί</label>
+        <input type="text" id="stageCreditsInput" class="stage-notes-input" value="${SB.escapeHtml(activeCredits)}">
+        <label for="stageLyricsEditor">📝 Στίχοι & Συγχορδίες</label>
+        <textarea id="stageLyricsEditor" class="lyrics-editor-area">${SB.escapeHtml(baseLyrics)}</textarea>
+        <div class="edit-toolbar-row">
+          <div class="row-actions">
+            <button type="button" class="mini-btn" id="panelUndoBtn" ${(songUndoStacks.get(k) || []).length ? '' : 'disabled'}>↩ Undo</button>
+            <button type="button" class="mini-btn danger" id="panelResetBtn" ${custom ? '' : 'disabled'}>🗑 Επαναφορά</button>
+          </div>
+          <button type="button" class="mini-btn" id="saveSongEditBtn" style="border-color:var(--success);color:var(--success);">💾 Αποθήκευση</button>
+        </div>
+      </div>
+    ` : '';
+
+    const notesBannerHtml = (!isEditingCurrentSong && transposedNotes.trim())
+      ? `<div class="stage-notes-box"><div class="stage-notes-label">🎵 Τόνος & Σημειώσεις Σκηνής</div><div>${highlightChordsInEscapedHtml(SB.escapeHtml(transposedNotes), transposedNotes)}</div></div>`
+      : '';
+
+    const nextInfo = getNextPlaylistItemInfo();
+    const nextSongHtml = nextInfo ? `
+      <div class="next-song-bar visible" id="nextSongPreviewBar">
+        <div>
+          <span style="color:var(--accent-gold);font-weight:800;">⏭ ΕΠΟΜΕΝΟ (${nextInfo.index + 1}/${nextInfo.total}):</span>
+          <b>${SB.escapeHtml(nextInfo.title)}</b>
+          ${nextInfo.artistName ? `<span style="color:var(--text-muted);">• ${SB.escapeHtml(nextInfo.artistName)}</span>` : ''}
+          ${nextInfo.medley ? `<span class="medley-chip">MEDLEY</span>` : ''}
+        </div>
+        <button type="button" class="mini-btn" id="jumpNextFromStageBtn">▶ Μετάβαση</button>
+      </div>
+    ` : '';
+
+    container.innerHTML = `
+      ${safeBannerHtml}
+      <div class="song-header-card">
+        <div class="song-title-line">
+          <div class="song-main-title">
+            <span>${SB.escapeHtml(cur.title)}</span>
+            ${cur.artistId === SB.CUSTOM_ARTIST_ID ? `<span class="custom-song-chip">Δικό μου</span>` : ''}
+            ${transposeSemitones !== 0 ? `<span class="edited-badge">Τόνος ${transposeSemitones > 0 ? '+' + transposeSemitones : transposeSemitones}</span>` : ''}
+          </div>
+          <div class="song-artist-link" id="jumpArtistLink">${SB.escapeHtml(cur.artistName)}</div>
+        </div>
+        ${activeCredits ? `<div class="song-credits">${SB.escapeHtml(activeCredits)}</div>` : ''}
+      </div>
+      ${editPanelHtml}
+      ${notesBannerHtml}
+      <div class="lyrics-body">${formatStructuredLyricsHtml(transposedLyrics)}</div>
+      ${nextSongHtml}
+    `;
+
+    container.scrollTop = prevScroll;
+    requestAnimationFrame(fitSingleLinePairs);
+
+    document.getElementById('safeResumeBtn')?.addEventListener('click', () => {
+      SB.safeScrollPaused = false;
+      SB.beginActiveScrolling();
+    });
+    document.getElementById('safeTopBtn')?.addEventListener('click', () => {
+      document.getElementById('scrollTopBtn')?.click();
+    });
+    document.getElementById('jumpNextFromStageBtn')?.addEventListener('click', () => {
+      jumpPlaylistSong(1);
+    });
+    document.getElementById('jumpArtistLink')?.addEventListener('click', () => {
+      if (cur.artistId >= 0) SB.selectArtist(cur.artistId, cur.songIdx);
+    });
+
+    if (isEditingCurrentSong) {
+      const notesEl = document.getElementById('stageNotesInput');
+      const creditsEl = document.getElementById('stageCreditsInput');
+      const lyricsEl = document.getElementById('stageLyricsEditor');
+
+      document.getElementById('saveSongEditBtn').onclick = () => {
+        pushUndoSnapshot(cur.artistId, cur.songIdx, {
+          notes: activeNotes,
+          credits: activeCredits,
+          lyrics: baseLyrics
+        });
+        const nowIso = new Date().toISOString();
+        customSongsMap[k] = {
+          notes: notesEl.value,
+          credits: creditsEl.value,
+          lyrics: lyricsEl.value,
+          updatedAt: nowIso
+        };
+        saveCustomSongsMap();
+
+        if (cur.artistId === SB.CUSTOM_ARTIST_ID) {
+          const addedItem = SB.addedSongBySidx.get(cur.songIdx);
+          if (addedItem) {
+            addedItem.notes = notesEl.value;
+            addedItem.credits = creditsEl.value;
+            addedItem.lyrics = lyricsEl.value;
+            addedItem.updatedAt = nowIso;
+            SB.saveAddedSongs();
+          }
+        }
+
+        isEditingCurrentSong = false;
+        renderCurrentSongStage();
+        showToast('Αποθηκεύτηκαν');
+      };
+
+      document.getElementById('panelUndoBtn').onclick = performUndoCurrentSong;
+      document.getElementById('panelResetBtn').onclick = performResetCurrentSong;
+    }
+    updateSongEditButtons();
+  }
+
+  function performUndoCurrentSong() {
+    const cur = SB?.currentSong;
+    if (!cur) return;
+    const k = getSongKey(cur.artistId, cur.songIdx);
+    const stack = songUndoStacks.get(k) || [];
+    if (!stack.length) return;
+    const prev = stack.pop();
+    songUndoStacks.set(k, stack);
+
+    const origCredits = cur.originalCredits ?? '';
+    const origLyrics = cur.originalLyrics ?? '';
+    const prevNotes = prev.notes ?? '';
+    const prevCredits = prev.credits ?? origCredits;
+    const prevLyrics = prev.lyrics ?? origLyrics;
+    const nowIso = new Date().toISOString();
+
+    const isBackToOriginal =
+      prevNotes.trim() === '' &&
+      prevCredits === origCredits &&
+      prevLyrics === origLyrics;
+
+    if (isBackToOriginal) {
+      delete customSongsMap[k];
+    } else {
+      customSongsMap[k] = {
+        notes: prevNotes,
+        credits: prevCredits,
+        lyrics: prevLyrics,
+        updatedAt: nowIso
+      };
+    }
+    saveCustomSongsMap();
+
+    if (cur.artistId === SB.CUSTOM_ARTIST_ID) {
+      const addedItem = SB.addedSongBySidx.get(cur.songIdx);
+      if (addedItem) {
+        addedItem.notes = prevNotes;
+        addedItem.credits = prevCredits;
+        addedItem.lyrics = prevLyrics;
+        addedItem.updatedAt = nowIso;
+        SB.saveAddedSongs();
+      }
+    }
+
+    renderCurrentSongStage();
+    showToast('↩ Undo (Σημειώσεις, Δημιουργοί & Στίχοι)');
+  }
+
+  function performResetCurrentSong() {
+    const cur = SB?.currentSong;
+    if (!cur) return;
+    const k = getSongKey(cur.artistId, cur.songIdx);
+    if (!customSongsMap[k]) return;
+    pushUndoSnapshot(cur.artistId, cur.songIdx, {
+      notes: customSongsMap[k].notes || '',
+      credits: customSongsMap[k].credits ?? (cur.originalCredits ?? cur.credits ?? ''),
+      lyrics: customSongsMap[k].lyrics ?? cur.originalLyrics
+    });
+    delete customSongsMap[k];
+    saveCustomSongsMap();
+    isEditingCurrentSong = false;
+    renderCurrentSongStage();
+    showToast('🗑 Επαναφέρθηκε');
+  }
+
+  window.__SB_ON_DISPLAY_SONG = function(artist, songIdx, s) {
+    isEditingCurrentSong = false;
+    if (SB?.currentSong) {
+      SB.currentSong.originalLyrics = s[3] || '';
+      SB.currentSong.originalCredits = s[1] || '';
+      SB.currentSong.credits = s[1] || '';
+      renderCurrentSongStage();
+    }
+  };
+
+  document.getElementById('editSongBtn').onclick = () => {
+    if (!SB?.currentSong) return;
+    isEditingCurrentSong = !isEditingCurrentSong;
+    renderCurrentSongStage();
+  };
+  document.getElementById('undoSongBtn').onclick = performUndoCurrentSong;
+  document.getElementById('resetSongBtn').onclick = performResetCurrentSong;
+
+  const addSongModal = document.getElementById('addSongModal');
+  document.getElementById('addNewSongBtn').onclick = () => {
+    document.getElementById('newSongArtistInput').value = SB?.currentSong?.artistName || '';
+    document.getElementById('newSongTitleInput').value = '';
+    document.getElementById('newSongCreditsInput').value = '';
+    document.getElementById('newSongNotesInput').value = '';
+    document.getElementById('newSongLyricsInput').value = '';
+    const pl = getActivePlaylist();
+    const plTargetSpan = document.getElementById('addSongTargetPlName');
+    if (plTargetSpan) plTargetSpan.textContent = pl ? pl.name : '';
+    addSongModal.classList.add('open');
+  };
+  document.getElementById('closeAddSongModalBtn').onclick = () => addSongModal.classList.remove('open');
+  document.getElementById('cancelAddSongBtn').onclick = () => addSongModal.classList.remove('open');
+  addSongModal.addEventListener('click', (e) => { if (e.target === addSongModal) addSongModal.classList.remove('open'); });
+
+  document.getElementById('saveNewSongBtn').onclick = () => {
+    const artistName = (document.getElementById('newSongArtistInput').value || '').trim() || 'Προσωπικό Ρεπερτόριο';
+    const title = (document.getElementById('newSongTitleInput').value || '').trim();
+    const credits = (document.getElementById('newSongCreditsInput').value || '').trim();
+    const notes = (document.getElementById('newSongNotesInput').value || '').trim();
+    const lyrics = (document.getElementById('newSongLyricsInput').value || '').trim();
+    const addToPl = Boolean(document.getElementById('newSongAddToActivePlChk')?.checked);
+    if (!title || !lyrics) { showToast('Συμπλήρωσε τίτλο και στίχους'); return; }
+
+    createCustomAddedSong({
+      artistName,
+      title,
+      credits,
+      notes,
+      lyrics,
+      addToActivePlaylist: addToPl,
+      openOnStage: true
+    });
+    addSongModal.classList.remove('open');
+    if (addToPl && playlistViewMode) renderActivePlaylistView();
+    showToast(addToPl ? `Αποθηκεύτηκε & μπήκε στο «${getActivePlaylist().name}»` : 'Προστέθηκε νέο τραγούδι');
+  };
+
+  // FULL BACKUP EXPORT & CONFLICT-FREE MERGE IMPORT
+  document.getElementById('exportPlaylistsBtn').onclick = () => {
+    const fullBackupPayload = {
+      app: 'EllinikoSongbookV4.2',
+      schemaVersion: 2,
+      exportedAt: new Date().toISOString(),
+      activePlaylistId,
+      playlists,
+      addedSongs: SB.addedSongs,
+      customSongs: customSongsMap,
+      pedalBindings,
+      genderOverrides,
+      settings: {
+        fontSize: parseInt(localStorage.getItem('sb_v4_fontsize') || '23', 10),
+        scrollDelaySec: parseInt(localStorage.getItem('sb_v4_scroll_delay') || '12', 10),
+        scrollAutoStart: localStorage.getItem('sb_v4_scroll_autostart') !== '0',
+        themeMode: localStorage.getItem('sb_v4_theme_mode') || 'dark'
+      }
+    };
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadJsonFile(fullBackupPayload, `elliniko_songbook_full_backup_${stamp}.json`);
+    showToast('⬇ Εξαγωγή πλήρους backup ολοκληρώθηκε');
+  };
+
+  document.getElementById('importPlaylistsFile').onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        let mergedPlCount = 0;
+        let mergedItemsCount = 0;
+        let mergedAddedCount = 0;
+        let mergedEditsCount = 0;
+        let mergedPedalCount = 0;
+
+        const addedRemap = new Map();
+        const incomingAdded = Array.isArray(parsed?.addedSongs) ? parsed.addedSongs : [];
+        incomingAdded.forEach((incSong) => {
+          if (!incSong || !incSong.title || !incSong.lyrics) return;
+          const oldSidx = Number(incSong.sidx);
+          const normTitle = SB.norm(incSong.title);
+          const normArtist = SB.norm(incSong.artistName || 'Προσωπικό Ρεπερτόριο');
+
+          let existing = Number.isFinite(oldSidx) ? SB.addedSongBySidx.get(oldSidx) : null;
+          if (!existing) {
+            existing = SB.addedSongs.find(x => SB.norm(x.title) === normTitle && SB.norm(x.artistName || '') === normArtist);
+          }
+
+          if (existing) {
+            if (Number.isFinite(oldSidx)) addedRemap.set(oldSidx, existing.sidx);
+            const incTs = Date.parse(incSong.updatedAt || incSong.createdAt || 0) || 0;
+            const curTs = Date.parse(existing.updatedAt || existing.createdAt || 0) || 0;
+            if (incTs > curTs) {
+              existing.title = incSong.title;
+              existing.artistName = incSong.artistName || existing.artistName;
+              existing.credits = incSong.credits ?? existing.credits;
+              existing.notes = incSong.notes ?? existing.notes;
+              existing.lyrics = incSong.lyrics;
+              existing.updatedAt = incSong.updatedAt || new Date().toISOString();
+              mergedAddedCount += 1;
+            }
+          } else {
+            const assignedSidx = (Number.isFinite(oldSidx) && oldSidx > 0 && !SB.addedSongBySidx.has(oldSidx))
+              ? oldSidx
+              : generateUniqueSongSidx();
+            if (Number.isFinite(oldSidx)) addedRemap.set(oldSidx, assignedSidx);
+            const entry = {
+              uid: `added_${assignedSidx}`,
+              sidx: assignedSidx,
+              artistName: incSong.artistName || 'Προσωπικό Ρεπερτόριο',
+              title: incSong.title,
+              credits: incSong.credits || '',
+              notes: incSong.notes || '',
+              lyrics: incSong.lyrics,
+              createdAt: incSong.createdAt || new Date().toISOString(),
+              updatedAt: incSong.updatedAt || incSong.createdAt || new Date().toISOString()
+            };
+            SB.addedSongs.push(entry);
+            SB.saveAddedSongs();
+            mergedAddedCount += 1;
+          }
+        });
+        SB.saveAddedSongs();
+
+        if (parsed?.customSongs && typeof parsed.customSongs === 'object') {
+          Object.entries(parsed.customSongs).forEach(([rawKey, val]) => {
+            if (!val || typeof val !== 'object') return;
+            let targetKey = rawKey;
+            const mAdded = rawKey.match(/^-(\d+):(\d+)$/);
+            if (mAdded) {
+              const oldSid = Number(mAdded[2]);
+              const mappedSid = addedRemap.get(oldSid) ?? oldSid;
+              targetKey = `${SB.CUSTOM_ARTIST_ID}:${mappedSid}`;
+            }
+            const existing = customSongsMap[targetKey];
+            if (!existing) {
+              customSongsMap[targetKey] = {
+                notes: val.notes || '',
+                credits: val.credits || '',
+                lyrics: val.lyrics || '',
+                updatedAt: val.updatedAt || new Date().toISOString()
+              };
+              mergedEditsCount += 1;
+            } else {
+              const incTs = Date.parse(val.updatedAt || 0) || 0;
+              const curTs = Date.parse(existing.updatedAt || 0) || 0;
+              if (incTs > curTs) {
+                customSongsMap[targetKey] = {
+                  notes: val.notes ?? existing.notes,
+                  credits: val.credits ?? existing.credits,
+                  lyrics: val.lyrics ?? existing.lyrics,
+                  updatedAt: val.updatedAt
+                };
+                mergedEditsCount += 1;
+              }
+            }
+          });
+          saveCustomSongsMap();
+        }
+
+        const incomingPls = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.playlists) ? parsed.playlists : []);
+        incomingPls.forEach(incPl => {
+          if (!incPl?.name) return;
+          const cleanItems = Array.isArray(incPl.items)
+            ? incPl.items
+                .filter(x => typeof x.aid === 'number' && typeof x.sidx === 'number')
+                .map(x => {
+                  if (x.aid < 0) {
+                    const mappedSid = addedRemap.get(x.sidx) ?? x.sidx;
+                    return { ...x, aid: SB.CUSTOM_ARTIST_ID, sidx: mappedSid };
+                  }
+                  return { ...x };
+                })
+            : [];
+
+          let targetPl = playlists.find(p => (incPl.id && p.id === incPl.id) || SB.norm(p.name) === SB.norm(incPl.name));
+          if (targetPl) {
+            const existingPairSet = new Set(targetPl.items.map(it => `${it.aid}:${it.sidx}`));
+            cleanItems.forEach(ci => {
+              const pairKey = `${ci.aid}:${ci.sidx}`;
+              if (!existingPairSet.has(pairKey)) {
+                targetPl.items.push(ci);
+                existingPairSet.add(pairKey);
+                mergedItemsCount += 1;
+              }
+            });
+            mergedPlCount += 1;
+          } else {
+            const newId = (incPl.id && !playlists.some(p => p.id === incPl.id))
+              ? incPl.id
+              : ('pl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+            playlists.push({ id: newId, name: String(incPl.name), items: cleanItems });
+            mergedPlCount += 1;
+            mergedItemsCount += cleanItems.length;
+          }
+        });
+
+        if (parsed?.pedalBindings && typeof parsed.pedalBindings === 'object') {
+          ACTIONS.forEach(act => {
+            const incB = parsed.pedalBindings[act.id];
+            if (!incB || typeof incB !== 'object') return;
+            const curB = pedalBindings[act.id] || { key: '', midi: null };
+            let changed = false;
+            if (!curB.key && incB.key) { curB.key = incB.key; changed = true; }
+            if (!curB.midi && incB.midi) { curB.midi = incB.midi; changed = true; }
+            if (changed) {
+              pedalBindings[act.id] = curB;
+              mergedPedalCount += 1;
+            }
+          });
+          savePedalBindings();
+          renderPedalTable();
+        }
+
+        if (parsed?.genderOverrides && typeof parsed.genderOverrides === 'object') {
+          Object.entries(parsed.genderOverrides).forEach(([k, v]) => {
+            if (!genderOverrides[k] && (v === 'female' || v === 'male')) {
+              genderOverrides[k] = v;
+            }
+          });
+          localStorage.setItem('sb_v4_gender_overrides', JSON.stringify(genderOverrides));
+          renderStageArtists();
+        }
+
+        persistPlaylists();
+        syncPlaylistModalInputs();
+        renderAddedSongsManagerList();
+        renderActivePlaylistView();
+        showToast(`✅ Merge: ${mergedPlCount} λίστες (+${mergedItemsCount}), +${mergedAddedCount} νέα, ${mergedEditsCount} edits`);
+      } catch (err) {
+        showToast('Σφάλμα κατά την ανάγνωση JSON');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+</script>
+</body>
+</html>
