@@ -1,0 +1,51 @@
+name: Auto-Update App Version & Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - '.github/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-version-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Neue Versionsnummer in sw.js und index.html setzen
+        run: |
+          NEW_VERSION="v4.2-$(date -u +'%Y%m%d-%H%M%S')-${GITHUB_SHA::7}"
+          echo "Setze Version: $NEW_VERSION"
+
+          if [ -f "sw.js" ]; then
+            sed -i -E "s/const APP_VERSION = '[^']*';/const APP_VERSION = '${NEW_VERSION}';/" sw.js
+          fi
+
+          if [ -f "index.html" ]; then
+            sed -i -E "s/const CURRENT_APP_VERSION = '[^']*';/const CURRENT_APP_VERSION = '${NEW_VERSION}';/" index.html
+          fi
+
+      - name: Aktualisierte Versionsnummer committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet sw.js index.html; then
+            git add sw.js index.html
+            git commit -m "chore: auto-bump app version [skip ci]"
+            git push
+          else
+            echo "Keine Änderungen an sw.js oder index.html nötig."
+          fi
