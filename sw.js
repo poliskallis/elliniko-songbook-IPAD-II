@@ -1,4 +1,4 @@
-const APP_VERSION = 'v4.2.1-2026-12-10';
+const APP_VERSION = 'v4.2-20261211-161207-5494f8b';
 const APP_CACHE_NAME = `elliniko-songbook-app-${APP_VERSION}`;
 const SHARD_CACHE_NAME = 'elliniko-songbook-v1';
 
